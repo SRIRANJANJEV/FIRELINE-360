@@ -1,0 +1,22 @@
+# Never send secrets, local data, environments or large artifacts into the build context.
+.env
+.env.*
+!.env.example
+!.env.production.example
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+data/
+ml_models/
+competition_models/
+competition_outputs/
+competition_archive/
+tests/
+tools/
+docs/
+*.db
+*.db-*
+*.log

@@ -1,0 +1,3 @@
+{"ts": "2026-12-23T09:51:36.993Z", "level": "INFO", "logger": "uvicorn.error", "msg": "Started server process [22388]", "request_id": null, "user_id": null, "color_message": "Started server process [\u001b[36m%d\u001b[0m]"}
+{"ts": "2026-12-23T09:51:36.993Z", "level": "INFO", "logger": "uvicorn.error", "msg": "Waiting for application startup.", "request_id": null, "user_id": null}
+{"ts": "2026-12-23T09:51:36.997Z", "level": "INFO", "logger": "fireline", "msg": "FIRELINE 360 1.0.0-rc.2 started; database initialised; FIRMS configured: True", "request_id": null, "user_id": null}

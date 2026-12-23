@@ -1,0 +1,13 @@
+# Build context for deploy/docker/web.Dockerfile (repository root). Send only the frontend sources and nginx config;
+# never secrets, environments, data, models or local tooling.
+*
+!frontend/
+!deploy/nginx/
+!deploy/docker/nginx-http.conf
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+frontend/.vite/
+**/.env
+**/.env.*

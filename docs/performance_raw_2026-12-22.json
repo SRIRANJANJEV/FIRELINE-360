@@ -1,0 +1,111 @@
+{
+ "database_copy_rows": {
+  "fire_events": 9904,
+  "weather_observations": 9,
+  "audit_log": 1
+ },
+ "endpoints_ms": {
+  "/api/health": {
+   "status": 200,
+   "p50": 2.0,
+   "p95": 2.3,
+   "bytes": 101
+  },
+  "/api/health/ready": {
+   "status": 200,
+   "p50": 3.1,
+   "p95": 3.5,
+   "bytes": 556
+  },
+  "/api/incidents": {
+   "status": 200,
+   "p50": 3.2,
+   "p95": 3.3,
+   "bytes": 2
+  },
+  "/api/intel/observations/thermal?hours=72": {
+   "status": 200,
+   "p50": 3.4,
+   "p95": 3.8,
+   "bytes": 772
+  },
+  "/api/intel/observations/thermal?hours=8760&limit=10000": {
+   "status": 200,
+   "p50": 28.2,
+   "p95": 28.4,
+   "bytes": 361027
+  },
+  "/api/fires?limit=1000": {
+   "status": 200,
+   "p50": 14.0,
+   "p95": 14.4,
+   "bytes": 528158
+  },
+  "/api/intel/observations/history": {
+   "status": 200,
+   "p50": 9.9,
+   "p95": 10.3,
+   "bytes": 8689
+  },
+  "/api/intel/sources": {
+   "status": 200,
+   "p50": 14.4,
+   "p95": 15.3,
+   "bytes": 5910
+  },
+  "/api/intel/models": {
+   "status": 200,
+   "p50": 10.3,
+   "p95": 11.4,
+   "bytes": 13181
+  },
+  "/api/alerts": {
+   "status": 200,
+   "p50": 3.7,
+   "p95": 4.2,
+   "bytes": 116
+  },
+  "/api/blackout/status": {
+   "status": 200,
+   "p50": 4.9,
+   "p95": 5.0,
+   "bytes": 28288
+  },
+  "/api/blackout/BLIND01/42": {
+   "status": 200,
+   "p50": 57.0,
+   "p95": 57.6,
+   "bytes": 184109
+  },
+  "/api/reports/generate/historical": {
+   "status": 200,
+   "p50": 9.6,
+   "p95": 9.9,
+   "bytes": 4768
+  },
+  "/api/intel/environment": {
+   "status": 200,
+   "p50": 3.8,
+   "p95": 4.1,
+   "bytes": 1581
+  }
+ },
+ "password_hash_ms_at_production_cost": 308.4,
+ "login_ms": 342.9,
+ "ingest_5000_sensor_records": {
+  "ms": 1597.2,
+  "result": {
+   "stored": 5000,
+   "duplicates": 0,
+   "rejected": 0
+  }
+ },
+ "alerts_refresh_ms": 22.0,
+ "blackout_v2_ensemble_one_checkpoint": {
+  "seconds": 6.74,
+  "python_peak_mib": 237.6,
+  "runs": 400,
+  "cutoff": 42
+ },
+ "process_rss_mib": "psutil not installed"
+}

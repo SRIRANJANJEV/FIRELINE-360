@@ -1,0 +1,11 @@
+# /etc/systemd/system/fireline-ingest.service
+[Unit]
+Description=FIRELINE 360 provider pull (FIRMS NRT) and alert refresh
+
+[Service]
+Type=oneshot
+User=fireline
+WorkingDirectory=/opt/fireline360/backend
+EnvironmentFile=/opt/fireline360/backend/.env
+ExecStart=/opt/fireline360/backend/venv/bin/python -m app.platform.cli pull nasa_firms_nrt
+ExecStartPost=/opt/fireline360/backend/venv/bin/python -m app.platform.cli refresh-alerts

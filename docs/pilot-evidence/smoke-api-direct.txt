@@ -1,0 +1,18 @@
+FIRELINE 360 smoke test: http://127.0.0.1:8020
+  PASS  liveness /api/health = 200 healthy                   "version":"1.1.0-rc.1"
+  PASS  readiness /api/health/ready = 200 ready              HTTP 200
+  PASS  readiness exposes no internal detail                 
+  PASS  unauthenticated /api/incidents = 401                 
+  PASS  unauthenticated /api/system/status = 401             
+  PASS  unauthenticated /api/status/sources = 401            
+  PASS  API docs not exposed (no Swagger UI, no OpenAPI schema) /docs 404, /openapi.json 404
+  PASS  no API docs under /api/docs                          
+  PASS  cross-origin refresh rejected (403)                  HTTP 403
+  PASS  CORS: foreign origin not allowed                     preflight HTTP 400 no ACAO
+  PASS  API header X-Content-Type-Options                    
+  PASS  API header X-Frame-Options                           
+  PASS  API header Referrer-Policy                           
+  PASS  API header Content-Security-Policy                   
+  PASS  API header X-Request-ID                              
+  PASS  login with bad credentials rejected (401)            HTTP 401
+passed 16, failed 0

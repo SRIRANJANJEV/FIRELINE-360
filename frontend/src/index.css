@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* =====================================================================================================================
+   FIRELINE 360 design tokens
+   - Dark ("command centre") is the default; `html.light` switches every token.
+   - Semantic tokens (canvas/surface/line/fg/accent/status) are what components use. The Tailwind grey scale is remapped
+     onto the same palette so any markup that still uses grey utilities follows the theme.
+   - Status is never colour-only: components pair every status colour with an icon and/or text label.
+   ===================================================================================================================== */
+
+:root {
+  /* surfaces */
+  --canvas: #0a0e14;
+  --surface: #111720;
+  --surface-2: #161d28;
+  --surface-3: #1d2532;
+  --overlay: rgb(3 6 10 / 0.66);
+  /* lines */
+  --line: #222b38;
+  --line-strong: #313c4c;
+  /* text */
+  --fg: #e6ebf1;
+  --fg-muted: #9aa5b4;
+  --fg-subtle: #6c7889;
+  /* accent (actions, selection): ember orange, used sparingly */
+  --accent: #f0712c;
+  --accent-hover: #ff8340;
+  --accent-fg: #160a03;
+  --accent-soft: rgb(240 113 44 / 0.14);
+  /* status: fg = text/icon on soft bg, bg = soft fill, line = border */
+  --info-fg: #7cc4f5;      --info-bg: rgb(56 152 222 / 0.13);   --info-line: rgb(56 152 222 / 0.38);
+  --advisory-fg: #b9a3f7;  --advisory-bg: rgb(140 110 240 / 0.14); --advisory-line: rgb(140 110 240 / 0.4);
+  --warning-fg: #f4c35b;   --warning-bg: rgb(230 170 40 / 0.13);  --warning-line: rgb(230 170 40 / 0.42);
+  --critical-fg: #ff8b80;  --critical-bg: rgb(235 72 60 / 0.15);  --critical-line: rgb(235 72 60 / 0.45);
+  --success-fg: #6fd69a;   --success-bg: rgb(50 180 110 / 0.13);  --success-line: rgb(50 180 110 / 0.4);
+  --muted-fg: #9aa5b4;     --muted-bg: rgb(140 155 175 / 0.12);   --muted-line: rgb(140 155 175 / 0.3);
+  --stale-fg: #e0a96a;     --stale-bg: rgb(200 130 60 / 0.12);    --stale-line: rgb(200 130 60 / 0.45);
+  /* data-kind hues (observation / prediction / simulation …) for chart series and kind tags */
+  --kind-observation: #38b6d8;
+  --kind-incident: #ef5a4f;
+  --kind-prediction: #f0712c;
+  --kind-simulation: #9b7cf0;
+  --kind-environment: #2fb59a;
+  --kind-historical: #8a97a8;
+  --chart-grid: #222b38;
+  --chart-axis: #6c7889;
+  --shadow-color: 0 0 0;
+  --map-bg: #0d131b;
+  color-scheme: dark;
+}
+
+html.light {
+  --canvas: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --surface-3: #eef1f5;
+  --overlay: rgb(15 23 42 / 0.42);
+  --line: #e0e5ec;
+  --line-strong: #cbd3de;
+  --fg: #111827;
+  --fg-muted: #4b5767;
+  --fg-subtle: #6b7685;
+  --accent: #d9560f;
+  --accent-hover: #c04a0b;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(217 86 15 / 0.1);
+  --info-fg: #0b63a5;      --info-bg: #e8f3fc;     --info-line: #b6d9f3;
+  --advisory-fg: #5b3fc4;  --advisory-bg: #f1edfd; --advisory-line: #d3c8f7;
+  --warning-fg: #8a5a00;   --warning-bg: #fdf5e1;  --warning-line: #f0d895;
+  --critical-fg: #b42318;  --critical-bg: #fdecea; --critical-line: #f5b9b2;
+  --success-fg: #157347;   --success-bg: #e7f6ee;  --success-line: #b0e0c4;
+  --muted-fg: #4b5767;     --muted-bg: #eef1f5;    --muted-line: #d5dbe3;
+  --stale-fg: #8f4a0c;     --stale-bg: #fbf0e4;    --stale-line: #ebc49b;
+  --kind-observation: #0f86a8;
+  --kind-incident: #c9372c;
+  --kind-prediction: #d9560f;
+  --kind-simulation: #6d4fd1;
+  --kind-environment: #148a72;
+  --kind-historical: #66768a;
+  --chart-grid: #e6eaf0;
+  --chart-axis: #6b7685;
+  --shadow-color: 15 23 42;
+  --map-bg: #e9eef3;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-info: var(--info-fg);         --color-info-bg: var(--info-bg);         --color-info-line: var(--info-line);
+  --color-advisory: var(--advisory-fg); --color-advisory-bg: var(--advisory-bg); --color-advisory-line: var(--advisory-line);
+  --color-warning: var(--warning-fg);   --color-warning-bg: var(--warning-bg);   --color-warning-line: var(--warning-line);
+  --color-critical: var(--critical-fg); --color-critical-bg: var(--critical-bg); --color-critical-line: var(--critical-line);
+  --color-success: var(--success-fg);   --color-success-bg: var(--success-bg);   --color-success-line: var(--success-line);
+  --color-unavailable: var(--muted-fg); --color-unavailable-bg: var(--muted-bg); --color-unavailable-line: var(--muted-line);
+  --color-stale: var(--stale-fg);       --color-stale-bg: var(--stale-bg);       --color-stale-line: var(--stale-line);
+  --color-kind-observation: var(--kind-observation);
+  --color-kind-incident: var(--kind-incident);
+  --color-kind-prediction: var(--kind-prediction);
+  --color-kind-simulation: var(--kind-simulation);
+  --color-kind-environment: var(--kind-environment);
+  --color-kind-historical: var(--kind-historical);
+
+  /* Legacy grey scale → design palette (keeps not-yet-migrated markup on-theme) */
+  --color-white: var(--fg);
+  --color-gray-950: var(--canvas);
+  --color-gray-900: var(--canvas);
+  --color-gray-800: var(--surface);
+  --color-gray-700: var(--line);
+  --color-gray-600: var(--line-strong);
+  --color-gray-500: var(--fg-subtle);
+  --color-gray-400: var(--fg-muted);
+  --color-gray-300: var(--fg-muted);
+  --color-gray-200: var(--fg);
+  --color-gray-100: var(--fg);
+
+  /* Legacy accent utilities → accent token (older pages use orange for primary actions and links) */
+  --color-orange-700: var(--accent);
+  --color-orange-600: var(--accent-hover);
+  --color-orange-500: var(--accent);
+  --color-orange-400: var(--accent);
+  --color-orange-300: var(--accent);
+
+  /* type scale: dense operational UI */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.18);
+  --shadow-pop: 0 10px 30px -8px rgb(var(--shadow-color) / 0.45), 0 2px 6px rgb(var(--shadow-color) / 0.2);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+.leaflet-container { background: var(--map-bg); font: inherit; }
+.leaflet-control-attribution { font-size: 10px; }
+::selection { background: var(--accent-soft); }
+
+/* Scrollbars that match the theme */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+/* Accessibility: visible keyboard focus everywhere; respect reduced motion. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; }
+.skip-link:focus { left: 8px; top: 8px; background: var(--accent); color: var(--accent-fg); padding: 6px 10px; border-radius: 4px; }
+
+/* Skeleton shimmer */
+@keyframes fl-shimmer { 0% { background-position: -200px 0; } 100% { background-position: calc(200px + 100%) 0; } }
+.fl-skeleton {
+  background: linear-gradient(90deg, var(--surface-3) 0, var(--surface-2) 50%, var(--surface-3) 100%);
+  background-size: 200px 100%;
+  animation: fl-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes fl-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fl-in { animation: fl-in 160ms ease-out; }
+
+/* Legacy coloured badge classes used by older markup: keep readable on both themes */
+:is(.bg-red-700, .bg-red-800, .bg-green-800, .bg-amber-700, .bg-blue-700, .bg-blue-800, .bg-cyan-800, .bg-teal-800,
+  .bg-violet-800, .bg-slate-600, .bg-red-600, .bg-amber-600) { color: #fff; }
+:is(.bg-orange-700, .bg-orange-600) { color: var(--accent-fg); }
+/* Legacy table headers (bg-gray-700) read as the design-system table header */
+thead.bg-gray-700, thead .bg-gray-700 { background: var(--surface-2); color: var(--fg-subtle); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+table { font-variant-numeric: tabular-nums; }
+
+/* Legacy tinted notices in light theme */
+html.light {
+  --color-amber-950: #fdf5e1;
+  --color-amber-300: #8a5a00;
+  --color-amber-200: #7a4f00;
+  --color-red-950: #fdecea;
+  --color-red-300: #b42318;
+  --color-red-200: #912018;
+  --color-green-950: #e7f6ee;
+  --color-green-400: #157347;
+  --color-green-300: #157347;
+  --color-cyan-300: #0f6f8c;
+  --color-orange-300: #b8480c;
+  --color-orange-400: #b8480c;
+  --color-yellow-300: #8a5a00;
+  --color-fuchsia-300: #a21caf;
+}

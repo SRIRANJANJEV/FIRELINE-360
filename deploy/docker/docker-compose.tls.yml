@@ -1,0 +1,15 @@
+# Overlay: terminate TLS in the web container.
+#   docker compose --env-file fireline.env -f docker-compose.yml -f docker-compose.tls.yml up -d --build
+# Put fullchain.pem and privkey.pem in ./certs (e.g. from Let's Encrypt) and replace SERVER_NAME in nginx-tls.conf.
+services:
+  web:
+    ports:
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - ./nginx-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+  backend:
+    environment:
+      AUTH_COOKIE_SECURE: "true"
+      HSTS_ENABLED: "true"

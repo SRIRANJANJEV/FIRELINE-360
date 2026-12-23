@@ -1,0 +1,478 @@
+{
+ "protocol": "What-if intervention simulation (ASSUMPTION-DRIVEN; not a measured outcome).\n\nUsage (from backend/):  python -m app.competition.blackout.experiments.intervention_whatif\n\nQuestion: if a unit's assigned cells became harder to ignite from its arrival step, how many fewer cells would the v2\nensemble expect to become newly affected within 6 steps of each checkpoint, under each allocation policy?\n\n- The supplied data contain NO measurement of what a unit does to fire. Effectiveness e (the fraction by which a\n  treated cell's ignition probability is reduced) is therefore an input assumption, reported at e = 0.5 and e = 1.0.\n- Treatment = ignition dampening of not-yet-burning assigned cells from arrival (ceil(arrival_min / 10)) onward.\n  Burning cells are not extinguished. Plans come from run_policy on the v2 predictions with identical inputs.\n- Paired comparison: same seed, same thermal weights, same random draws with and without treatment.\nResults are relative comparisons of policies inside a model, never claims of real burned-area or containment gains.\nOutput: competition_outputs/blackout_analysis/intervention_whatif.json\n",
+ "scenarios": {
+  "CAL01": {
+   "by_checkpoint": {
+    "30": {
+     "expected_new6_no_intervention": 286.5,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.99,
+      "spared_e1.0": 24.46
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.37,
+      "spared_e1.0": 22.54
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.25,
+      "spared_e1.0": 18.9
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.25,
+      "spared_e1.0": 18.9
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.11,
+      "spared_e1.0": 21.27
+     }
+    },
+    "42": {
+     "expected_new6_no_intervention": 440.4,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 15.96,
+      "spared_e1.0": 38.77
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 11.51,
+      "spared_e1.0": 28.98
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.65,
+      "spared_e1.0": 29.0
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.65,
+      "spared_e1.0": 29.0
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.29,
+      "spared_e1.0": 38.7
+     }
+    },
+    "54": {
+     "expected_new6_no_intervention": 461.1,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 13.66,
+      "spared_e1.0": 35.22
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.7,
+      "spared_e1.0": 23.82
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.75,
+      "spared_e1.0": 22.67
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.67,
+      "spared_e1.0": 22.96
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.1,
+      "spared_e1.0": 34.99
+     }
+    },
+    "66": {
+     "expected_new6_no_intervention": 258.8,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.73,
+      "spared_e1.0": 24.91
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 7.02,
+      "spared_e1.0": 16.69
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.96,
+      "spared_e1.0": 19.49
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.63,
+      "spared_e1.0": 19.26
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 11.19,
+      "spared_e1.0": 26.05
+     }
+    }
+   },
+   "total_over_checkpoints": {
+    "nearest": {
+     "spared_e0.5": 50.3,
+     "spared_e1.0": 123.4
+    },
+    "greedy_current": {
+     "spared_e0.5": 39.6,
+     "spared_e1.0": 92.0
+    },
+    "global_marginal": {
+     "spared_e0.5": 37.6,
+     "spared_e1.0": 90.1
+    },
+    "hungarian": {
+     "spared_e0.5": 37.2,
+     "spared_e1.0": 90.1
+    },
+    "hungarian_penalty_0.5": {
+     "spared_e0.5": 48.7,
+     "spared_e1.0": 121.0
+    }
+   },
+   "expected_new6_no_intervention_total": 1446.8
+  },
+  "BLIND01": {
+   "by_checkpoint": {
+    "18": {
+     "expected_new6_no_intervention": 182.6,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.81,
+      "spared_e1.0": 18.42
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 6.46,
+      "spared_e1.0": 15.26
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.42,
+      "spared_e1.0": 21.04
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.29,
+      "spared_e1.0": 20.85
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.36,
+      "spared_e1.0": 21.32
+     }
+    },
+    "30": {
+     "expected_new6_no_intervention": 263.8,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.92,
+      "spared_e1.0": 34.97
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 13.37,
+      "spared_e1.0": 29.98
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 13.59,
+      "spared_e1.0": 31.92
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 12.97,
+      "spared_e1.0": 31.17
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 15.58,
+      "spared_e1.0": 38.05
+     }
+    },
+    "42": {
+     "expected_new6_no_intervention": 463.2,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 11.63,
+      "spared_e1.0": 28.57
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.56,
+      "spared_e1.0": 24.28
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.12,
+      "spared_e1.0": 32.88
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 12.12,
+      "spared_e1.0": 30.48
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 13.57,
+      "spared_e1.0": 33.24
+     }
+    },
+    "54": {
+     "expected_new6_no_intervention": 534.2,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 11.51,
+      "spared_e1.0": 30.39
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.05,
+      "spared_e1.0": 23.03
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 13.72,
+      "spared_e1.0": 32.46
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.79,
+      "spared_e1.0": 35.64
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.2,
+      "spared_e1.0": 36.0
+     }
+    },
+    "66": {
+     "expected_new6_no_intervention": 275.3,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.82,
+      "spared_e1.0": 21.33
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.01,
+      "spared_e1.0": 18.66
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.1,
+      "spared_e1.0": 23.42
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.12,
+      "spared_e1.0": 22.66
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.57,
+      "spared_e1.0": 25.33
+     }
+    }
+   },
+   "total_over_checkpoints": {
+    "nearest": {
+     "spared_e0.5": 56.7,
+     "spared_e1.0": 133.7
+    },
+    "greedy_current": {
+     "spared_e0.5": 47.5,
+     "spared_e1.0": 111.2
+    },
+    "global_marginal": {
+     "spared_e0.5": 60.0,
+     "spared_e1.0": 141.7
+    },
+    "hungarian": {
+     "spared_e0.5": 58.3,
+     "spared_e1.0": 140.8
+    },
+    "hungarian_penalty_0.5": {
+     "spared_e0.5": 63.3,
+     "spared_e1.0": 153.9
+    }
+   },
+   "expected_new6_no_intervention_total": 1719.1
+  },
+  "BLIND02": {
+   "by_checkpoint": {
+    "18": {
+     "expected_new6_no_intervention": 199.6,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.94,
+      "spared_e1.0": 18.45
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 7.67,
+      "spared_e1.0": 15.96
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.24,
+      "spared_e1.0": 18.69
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.43,
+      "spared_e1.0": 19.55
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.38,
+      "spared_e1.0": 23.19
+     }
+    },
+    "30": {
+     "expected_new6_no_intervention": 302.7,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 16.71,
+      "spared_e1.0": 42.52
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 13.04,
+      "spared_e1.0": 29.68
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.8,
+      "spared_e1.0": 35.19
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.86,
+      "spared_e1.0": 34.94
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 16.73,
+      "spared_e1.0": 40.17
+     }
+    },
+    "42": {
+     "expected_new6_no_intervention": 450.0,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 11.92,
+      "spared_e1.0": 31.59
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 15.07,
+      "spared_e1.0": 37.68
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 14.61,
+      "spared_e1.0": 39.0
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 15.37,
+      "spared_e1.0": 41.85
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 16.17,
+      "spared_e1.0": 39.4
+     }
+    },
+    "54": {
+     "expected_new6_no_intervention": 473.0,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 10.12,
+      "spared_e1.0": 26.22
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.1,
+      "spared_e1.0": 17.11
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 6.6,
+      "spared_e1.0": 14.74
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 7.12,
+      "spared_e1.0": 15.8
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 11.4,
+      "spared_e1.0": 26.75
+     }
+    },
+    "66": {
+     "expected_new6_no_intervention": 271.9,
+     "nearest": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.2,
+      "spared_e1.0": 20.89
+     },
+     "greedy_current": {
+      "treated_cells": 59,
+      "spared_e0.5": 8.69,
+      "spared_e1.0": 19.34
+     },
+     "global_marginal": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.99,
+      "spared_e1.0": 24.61
+     },
+     "hungarian": {
+      "treated_cells": 59,
+      "spared_e0.5": 9.58,
+      "spared_e1.0": 24.35
+     },
+     "hungarian_penalty_0.5": {
+      "treated_cells": 59,
+      "spared_e0.5": 7.64,
+      "spared_e1.0": 17.78
+     }
+    }
+   },
+   "total_over_checkpoints": {
+    "nearest": {
+     "spared_e0.5": 56.9,
+     "spared_e1.0": 139.7
+    },
+    "greedy_current": {
+     "spared_e0.5": 52.6,
+     "spared_e1.0": 119.8
+    },
+    "global_marginal": {
+     "spared_e0.5": 54.2,
+     "spared_e1.0": 132.2
+    },
+    "hungarian": {
+     "spared_e0.5": 55.4,
+     "spared_e1.0": 136.5
+    },
+    "hungarian_penalty_0.5": {
+     "spared_e0.5": 62.3,
+     "spared_e1.0": 147.3
+    }
+   },
+   "expected_new6_no_intervention_total": 1697.2
+  }
+ }
+}

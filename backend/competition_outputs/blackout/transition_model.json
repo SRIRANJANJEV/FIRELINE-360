@@ -1,0 +1,46 @@
+{
+  "validation": "GroupKFold(5) by historical scenario_id (120 scenarios, 12000 rows, positive rate 0.1967)",
+  "per_model_mean": {
+    "baseline_rate": {
+      "pr_auc": 0.1966662909891706,
+      "roc_auc": 0.5,
+      "brier": 0.15799040898325917
+    },
+    "logistic_regression": {
+      "pr_auc": 0.5775711254932753,
+      "roc_auc": 0.8322279566877754,
+      "brier": 0.11645343645964548
+    },
+    "random_forest": {
+      "pr_auc": 0.5624654431147365,
+      "roc_auc": 0.8255440679789204,
+      "brier": 0.11875186954426427
+    },
+    "hist_gradient_boosting": {
+      "pr_auc": 0.5597771423931756,
+      "roc_auc": 0.8210120008073432,
+      "brier": 0.11933927750264564
+    }
+  },
+  "selection": {
+    "best_by_mean": "logistic_regression",
+    "equivalent_within_1se": [
+      "logistic_regression"
+    ],
+    "chosen": "logistic_regression",
+    "means": {
+      "baseline_rate": 0.1966662909891706,
+      "logistic_regression": 0.5775711254932753,
+      "random_forest": 0.5624654431147365,
+      "hist_gradient_boosting": 0.5597771423931756
+    }
+  },
+  "features": [
+    "fuel_density",
+    "moisture",
+    "moisture_missing",
+    "slope_deg",
+    "wind_toward_target_ms",
+    "distance_m"
+  ]
+}

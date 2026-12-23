@@ -1,0 +1,110 @@
+{
+ "note": "Identical inputs (same predictions, unit start cells, speed/capacity/cooldown). Metrics are about predicted-risk coverage and logistics only. Burned area and time to containment are NOT measured: the supplied data contain no information on what a unit does to fire spread, so any simulated suppression effect would be invented.",
+ "results": {
+  "CAL01": {
+   "nearest": {
+    "policy": "nearest",
+    "predicted_risk_covered": 69.54,
+    "high_risk_cells_total": 70,
+    "high_risk_cells_uncovered": 63,
+    "total_travel_km": 19.01,
+    "utilisation": 1.0,
+    "deployments": 24,
+    "mean_arrival_min": 9.7,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   },
+   "greedy_current": {
+    "policy": "greedy_current",
+    "predicted_risk_covered": 83.35,
+    "high_risk_cells_total": 70,
+    "high_risk_cells_uncovered": 41,
+    "total_travel_km": 44.97,
+    "utilisation": 1.0,
+    "deployments": 24,
+    "mean_arrival_min": 23.0,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   },
+   "global_marginal": {
+    "policy": "global_marginal",
+    "predicted_risk_covered": 89.0,
+    "high_risk_cells_total": 70,
+    "high_risk_cells_uncovered": 31,
+    "total_travel_km": 53.34,
+    "utilisation": 1.0,
+    "deployments": 24,
+    "mean_arrival_min": 27.2,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   }
+  },
+  "BLIND01": {
+   "nearest": {
+    "policy": "nearest",
+    "predicted_risk_covered": 85.27,
+    "high_risk_cells_total": 29,
+    "high_risk_cells_uncovered": 27,
+    "total_travel_km": 27.07,
+    "utilisation": 1.0,
+    "deployments": 30,
+    "mean_arrival_min": 11.3,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   },
+   "greedy_current": {
+    "policy": "greedy_current",
+    "predicted_risk_covered": 95.96,
+    "high_risk_cells_total": 29,
+    "high_risk_cells_uncovered": 13,
+    "total_travel_km": 64.69,
+    "utilisation": 1.0,
+    "deployments": 30,
+    "mean_arrival_min": 26.9,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   },
+   "global_marginal": {
+    "policy": "global_marginal",
+    "predicted_risk_covered": 106.09,
+    "high_risk_cells_total": 29,
+    "high_risk_cells_uncovered": 11,
+    "total_travel_km": 63.18,
+    "utilisation": 1.0,
+    "deployments": 30,
+    "mean_arrival_min": 26.6,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   }
+  },
+  "BLIND02": {
+   "nearest": {
+    "policy": "nearest",
+    "predicted_risk_covered": 84.39,
+    "high_risk_cells_total": 39,
+    "high_risk_cells_uncovered": 39,
+    "total_travel_km": 29.0,
+    "utilisation": 1.0,
+    "deployments": 30,
+    "mean_arrival_min": 12.2,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   },
+   "greedy_current": {
+    "policy": "greedy_current",
+    "predicted_risk_covered": 98.7,
+    "high_risk_cells_total": 39,
+    "high_risk_cells_uncovered": 22,
+    "total_travel_km": 65.24,
+    "utilisation": 1.0,
+    "deployments": 30,
+    "mean_arrival_min": 27.2,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   },
+   "global_marginal": {
+    "policy": "global_marginal",
+    "predicted_risk_covered": 106.99,
+    "high_risk_cells_total": 39,
+    "high_risk_cells_uncovered": 18,
+    "total_travel_km": 66.01,
+    "utilisation": 1.0,
+    "deployments": 30,
+    "mean_arrival_min": 27.2,
+    "burned_area_and_containment": "NOT MEASURED - no data supports a model of unit effectiveness"
+   }
+  }
+ }
+}

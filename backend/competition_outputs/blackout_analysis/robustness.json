@@ -1,0 +1,466 @@
+{
+ "v1_reported_figures": {
+  "affected_now": {
+   "chosen": "hist_gradient_boosting|full",
+   "fold_pr_auc": {
+    "30": 0.9146,
+    "42": 0.9425,
+    "54": 0.9523,
+    "66": 0.9794
+   },
+   "mean": 0.9472
+  },
+  "burning_now": {
+   "chosen": "random_forest|transferable",
+   "fold_pr_auc": {
+    "30": 0.3517,
+    "42": 0.4295,
+    "54": 0.2155,
+    "66": 0.2017
+   },
+   "mean": 0.2996
+  },
+  "new_affected_3": {
+   "chosen": "physics_front",
+   "fold_pr_auc": {
+    "30": 0.1232,
+    "42": 0.2293,
+    "54": 0.0992,
+    "66": 0.133
+   },
+   "mean": 0.1462
+  },
+  "new_affected_6": {
+   "chosen": "physics_front",
+   "fold_pr_auc": {
+    "30": 0.227,
+    "42": 0.3187,
+    "54": 0.1809,
+    "66": 0.2814
+   },
+   "mean": 0.252
+  },
+  "mean_of_four": 0.4112
+ },
+ "from_saved_files": {
+  "v1": {
+   "affected_now": {
+    "by_checkpoint": {
+     "30": 0.9146,
+     "42": 0.9424,
+     "54": 0.9523,
+     "66": 0.9794
+    },
+    "mean": 0.9472
+   },
+   "burning_now": {
+    "by_checkpoint": {
+     "30": 0.3517,
+     "42": 0.4295,
+     "54": 0.2155,
+     "66": 0.2016
+    },
+    "mean": 0.2996
+   },
+   "new_affected_3": {
+    "by_checkpoint": {
+     "30": 0.1232,
+     "42": 0.2293,
+     "54": 0.0992,
+     "66": 0.133
+    },
+    "mean": 0.1462
+   },
+   "new_affected_6": {
+    "by_checkpoint": {
+     "30": 0.227,
+     "42": 0.3187,
+     "54": 0.1809,
+     "66": 0.2814
+    },
+    "mean": 0.252
+   }
+  },
+  "v2": {
+   "affected_now": {
+    "by_checkpoint": {
+     "30": 0.968,
+     "42": 0.9467,
+     "54": 0.9627,
+     "66": 0.9736
+    },
+    "mean": 0.9627
+   },
+   "burning_now": {
+    "by_checkpoint": {
+     "30": 0.6023,
+     "42": 0.5175,
+     "54": 0.3838,
+     "66": 0.2803
+    },
+    "mean": 0.446
+   },
+   "new_affected_3": {
+    "by_checkpoint": {
+     "30": 0.3307,
+     "42": 0.3094,
+     "54": 0.1637,
+     "66": 0.2182
+    },
+    "mean": 0.2555
+   },
+   "new_affected_6": {
+    "by_checkpoint": {
+     "30": 0.5805,
+     "42": 0.4971,
+     "54": 0.3063,
+     "66": 0.3743
+    },
+    "mean": 0.4395
+   }
+  }
+ },
+ "by_sector": {
+  "v1": {
+   "affected_now": {
+    "N(+row)": {
+     "recall": 0.84,
+     "precision": 0.981,
+     "positives": 1004
+    },
+    "NE": {
+     "recall": 0.963,
+     "precision": 0.801,
+     "positives": 590
+    },
+    "E(+col)": {
+     "recall": 0.904,
+     "precision": 0.828,
+     "positives": 603
+    },
+    "SE": {
+     "recall": 0.959,
+     "precision": 0.768,
+     "positives": 660
+    },
+    "S(-row)": {
+     "recall": 0.804,
+     "precision": 0.785,
+     "positives": 592
+    },
+    "SW": {
+     "recall": 0.792,
+     "precision": 0.888,
+     "positives": 957
+    },
+    "W(-col)": {
+     "recall": 0.873,
+     "precision": 0.982,
+     "positives": 1101
+    },
+    "NW": {
+     "recall": 0.86,
+     "precision": 0.933,
+     "positives": 1253
+    }
+   },
+   "burning_now": {
+    "N(+row)": {
+     "recall": 0.309,
+     "precision": 0.24,
+     "positives": 178
+    },
+    "NE": {
+     "recall": 0.672,
+     "precision": 0.299,
+     "positives": 128
+    },
+    "E(+col)": {
+     "recall": 0.568,
+     "precision": 0.284,
+     "positives": 139
+    },
+    "SE": {
+     "recall": 0.604,
+     "precision": 0.283,
+     "positives": 169
+    },
+    "S(-row)": {
+     "recall": 0.11,
+     "precision": 0.113,
+     "positives": 155
+    },
+    "SW": {
+     "recall": 0.284,
+     "precision": 0.249,
+     "positives": 194
+    },
+    "W(-col)": {
+     "recall": 0.36,
+     "precision": 0.231,
+     "positives": 161
+    },
+    "NW": {
+     "recall": 0.32,
+     "precision": 0.242,
+     "positives": 225
+    }
+   },
+   "new_affected_3": {
+    "N(+row)": {
+     "recall": 0.34,
+     "precision": 0.167,
+     "positives": 106
+    },
+    "NE": {
+     "recall": 0.442,
+     "precision": 0.176,
+     "positives": 104
+    },
+    "E(+col)": {
+     "recall": 0.514,
+     "precision": 0.194,
+     "positives": 107
+    },
+    "SE": {
+     "recall": 0.381,
+     "precision": 0.125,
+     "positives": 105
+    },
+    "S(-row)": {
+     "recall": 0.421,
+     "precision": 0.103,
+     "positives": 95
+    },
+    "SW": {
+     "recall": 0.451,
+     "precision": 0.111,
+     "positives": 113
+    },
+    "W(-col)": {
+     "recall": 0.266,
+     "precision": 0.113,
+     "positives": 64
+    },
+    "NW": {
+     "recall": 0.531,
+     "precision": 0.198,
+     "positives": 130
+    }
+   },
+   "new_affected_6": {
+    "N(+row)": {
+     "recall": 0.506,
+     "precision": 0.286,
+     "positives": 172
+    },
+    "NE": {
+     "recall": 0.466,
+     "precision": 0.214,
+     "positives": 178
+    },
+    "E(+col)": {
+     "recall": 0.591,
+     "precision": 0.289,
+     "positives": 186
+    },
+    "SE": {
+     "recall": 0.5,
+     "precision": 0.248,
+     "positives": 224
+    },
+    "S(-row)": {
+     "recall": 0.581,
+     "precision": 0.201,
+     "positives": 160
+    },
+    "SW": {
+     "recall": 0.667,
+     "precision": 0.235,
+     "positives": 204
+    },
+    "W(-col)": {
+     "recall": 0.476,
+     "precision": 0.329,
+     "positives": 145
+    },
+    "NW": {
+     "recall": 0.671,
+     "precision": 0.354,
+     "positives": 252
+    }
+   }
+  },
+  "v2": {
+   "affected_now": {
+    "N(+row)": {
+     "recall": 0.958,
+     "precision": 0.948,
+     "positives": 1004
+    },
+    "NE": {
+     "recall": 0.944,
+     "precision": 0.893,
+     "positives": 590
+    },
+    "E(+col)": {
+     "recall": 0.836,
+     "precision": 0.971,
+     "positives": 603
+    },
+    "SE": {
+     "recall": 0.942,
+     "precision": 0.836,
+     "positives": 660
+    },
+    "S(-row)": {
+     "recall": 0.998,
+     "precision": 0.658,
+     "positives": 592
+    },
+    "SW": {
+     "recall": 0.986,
+     "precision": 0.819,
+     "positives": 957
+    },
+    "W(-col)": {
+     "recall": 0.965,
+     "precision": 0.972,
+     "positives": 1101
+    },
+    "NW": {
+     "recall": 0.967,
+     "precision": 0.921,
+     "positives": 1253
+    }
+   },
+   "burning_now": {
+    "N(+row)": {
+     "recall": 0.691,
+     "precision": 0.532,
+     "positives": 178
+    },
+    "NE": {
+     "recall": 0.523,
+     "precision": 0.424,
+     "positives": 128
+    },
+    "E(+col)": {
+     "recall": 0.252,
+     "precision": 0.28,
+     "positives": 139
+    },
+    "SE": {
+     "recall": 0.42,
+     "precision": 0.336,
+     "positives": 169
+    },
+    "S(-row)": {
+     "recall": 0.142,
+     "precision": 0.101,
+     "positives": 155
+    },
+    "SW": {
+     "recall": 0.567,
+     "precision": 0.403,
+     "positives": 194
+    },
+    "W(-col)": {
+     "recall": 0.696,
+     "precision": 0.519,
+     "positives": 161
+    },
+    "NW": {
+     "recall": 0.64,
+     "precision": 0.478,
+     "positives": 225
+    }
+   },
+   "new_affected_3": {
+    "N(+row)": {
+     "recall": 0.368,
+     "precision": 0.453,
+     "positives": 106
+    },
+    "NE": {
+     "recall": 0.192,
+     "precision": 0.323,
+     "positives": 104
+    },
+    "E(+col)": {
+     "recall": 0.121,
+     "precision": 0.406,
+     "positives": 107
+    },
+    "SE": {
+     "recall": 0.095,
+     "precision": 0.105,
+     "positives": 105
+    },
+    "S(-row)": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "positives": 95
+    },
+    "SW": {
+     "recall": 0.23,
+     "precision": 0.283,
+     "positives": 113
+    },
+    "W(-col)": {
+     "recall": 0.266,
+     "precision": 0.321,
+     "positives": 64
+    },
+    "NW": {
+     "recall": 0.269,
+     "precision": 0.321,
+     "positives": 130
+    }
+   },
+   "new_affected_6": {
+    "N(+row)": {
+     "recall": 0.535,
+     "precision": 0.571,
+     "positives": 172
+    },
+    "NE": {
+     "recall": 0.421,
+     "precision": 0.444,
+     "positives": 178
+    },
+    "E(+col)": {
+     "recall": 0.296,
+     "precision": 0.47,
+     "positives": 186
+    },
+    "SE": {
+     "recall": 0.312,
+     "precision": 0.314,
+     "positives": 224
+    },
+    "S(-row)": {
+     "recall": 0.013,
+     "precision": 0.022,
+     "positives": 160
+    },
+    "SW": {
+     "recall": 0.328,
+     "precision": 0.381,
+     "positives": 204
+    },
+    "W(-col)": {
+     "recall": 0.559,
+     "precision": 0.591,
+     "positives": 145
+    },
+    "NW": {
+     "recall": 0.512,
+     "precision": 0.544,
+     "positives": 252
+    }
+   }
+  }
+ },
+ "note": "Saved-file PR-AUC for v1 can differ slightly from the fold records because the files store calibrated, feasibility-masked and rounded probabilities (5 decimals)."
+}

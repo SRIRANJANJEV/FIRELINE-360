@@ -1,0 +1,68 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# CPython venvs
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+backend/venv/
+backend/.venv/
+
+# Node.js
+node_modules/
+*.log
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Environment files with secrets
+.env
+backend/.env
+frontend/.env
+*.env.local
+# FIRELINE 360 runtime data (downloaded archives, SQLite DB, logs)
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+frontend/.vite/
+.vite/
+# Competition: raw extracted data is under backend/data/ (ignored); trained competition models are regenerated
+backend/competition_models/
+
+# competition model snapshots (regenerable; contain joblib artifacts)
+backend/competition_archive/
+
+# Release freeze: local tooling, test caches and archived (superseded) Nilgiris model versions
+.claude/
+.pytest_cache/
+backend/ml_models/archive/
+
+# Release hygiene
+*.tmp.*
+freeze.tmp.txt
+frontend/dist/
+
+# Container deployment: local configuration and certificates
+deploy/docker/fireline.env
+deploy/docker/certs/

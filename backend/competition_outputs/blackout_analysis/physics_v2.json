@@ -1,0 +1,552 @@
+{
+ "protocol": "Physics v2 experiment: mean-field (deployed) vs stochastic-ensemble propagation, CAL01 only.\n\nUsage (from backend/):  python -m app.competition.blackout.experiments.physics_v2\n\nPre-registered protocol (written before running):\n- Candidates: mean-field D=12 (deployed), ensemble with D in {6, 9, 12, 18}.\n- Burn duration for the ensemble is selected ONLY on CAL01 cutoff 18 (never a forward test fold), by mean PR-AUC of\n  affected_now and burning_now, exactly as the deployed D=12 was chosen.\n- All other cutoffs (30/42/54/66) are reported as diagnostics. BLIND labels do not exist and are never used.\n- Directional diagnostics: truth vs predicted expected cell counts per 45-degree sector around the ignition cell.\nOutput: competition_outputs/blackout_analysis/physics_v2.json (outside the verified manifest folder).\n",
+ "checkpoints": {
+  "18": {
+   "meanfield_D12": {
+    "affected_now": 0.7485498560537386,
+    "burning_now": 0.4209096265596887,
+    "new_affected_3": 0.05631342151620966,
+    "new_affected_6": 0.11319087932707067,
+    "expected_affected_cells": 407.4,
+    "sector_expected_affected": [
+     34.0,
+     25.7,
+     32.0,
+     46.7,
+     57.0,
+     81.0,
+     64.2,
+     66.8
+    ]
+   },
+   "ensemble_D6": {
+    "affected_now": 0.9289616453981947,
+    "burning_now": 0.6142351950505077,
+    "new_affected_3": 0.4083354002890593,
+    "new_affected_6": 0.5902825084054503,
+    "expected_affected_cells": 221.5,
+    "sector_expected_affected": [
+     11.9,
+     8.9,
+     14.8,
+     23.9,
+     31.1,
+     54.5,
+     42.4,
+     34.1
+    ]
+   },
+   "ensemble_D9": {
+    "affected_now": 0.9304971503203691,
+    "burning_now": 0.6007493763294153,
+    "new_affected_3": 0.4069211006830701,
+    "new_affected_6": 0.5922836120449144,
+    "expected_affected_cells": 227.4,
+    "sector_expected_affected": [
+     12.7,
+     9.5,
+     15.7,
+     25.0,
+     31.9,
+     54.8,
+     42.9,
+     34.8
+    ]
+   },
+   "ensemble_D12": {
+    "affected_now": 0.9305167454234815,
+    "burning_now": 0.4523023112542638,
+    "new_affected_3": 0.4056079872066639,
+    "new_affected_6": 0.590594282276743,
+    "expected_affected_cells": 228.2,
+    "sector_expected_affected": [
+     12.8,
+     9.7,
+     15.8,
+     25.2,
+     32.1,
+     54.9,
+     42.9,
+     34.8
+    ]
+   },
+   "ensemble_D18": {
+    "affected_now": 0.9306353841730018,
+    "burning_now": 0.3138359589055094,
+    "new_affected_3": 0.40552471703816784,
+    "new_affected_6": 0.5904947619148216,
+    "expected_affected_cells": 228.4,
+    "sector_expected_affected": [
+     12.8,
+     9.7,
+     15.9,
+     25.2,
+     32.1,
+     54.9,
+     42.9,
+     34.9
+    ]
+   },
+   "truth_affected_cells": 170,
+   "truth_sector_affected": [
+    12,
+    3,
+    4,
+    14,
+    28,
+    50,
+    31,
+    28
+   ],
+   "seconds": 6.8
+  },
+  "30": {
+   "meanfield_D12": {
+    "affected_now": 0.7962825535529627,
+    "burning_now": 0.15415886955235056,
+    "new_affected_3": 0.03161563845478759,
+    "new_affected_6": 0.06827376689995902,
+    "expected_affected_cells": 1221.1,
+    "sector_expected_affected": [
+     146.5,
+     86.5,
+     73.8,
+     125.3,
+     170.6,
+     206.7,
+     197.7,
+     214.1
+    ]
+   },
+   "ensemble_D6": {
+    "affected_now": 0.9636673594341235,
+    "burning_now": 0.5184082219577768,
+    "new_affected_3": 0.36047606598617543,
+    "new_affected_6": 0.5673464558844894,
+    "expected_affected_cells": 668.2,
+    "sector_expected_affected": [
+     64.4,
+     36.2,
+     38.2,
+     66.8,
+     96.5,
+     128.0,
+     123.9,
+     114.2
+    ]
+   },
+   "ensemble_D9": {
+    "affected_now": 0.9638243774636585,
+    "burning_now": 0.5871977453856023,
+    "new_affected_3": 0.3587715978254789,
+    "new_affected_6": 0.5688988149105274,
+    "expected_affected_cells": 690.9,
+    "sector_expected_affected": [
+     68.0,
+     39.3,
+     41.3,
+     69.6,
+     98.9,
+     130.5,
+     126.4,
+     116.9
+    ]
+   },
+   "ensemble_D12": {
+    "affected_now": 0.9644114881465887,
+    "burning_now": 0.49451600908024396,
+    "new_affected_3": 0.3560254805069038,
+    "new_affected_6": 0.568725531702782,
+    "expected_affected_cells": 694.4,
+    "sector_expected_affected": [
+     68.3,
+     39.6,
+     41.9,
+     70.0,
+     99.3,
+     130.9,
+     126.9,
+     117.3
+    ]
+   },
+   "ensemble_D18": {
+    "affected_now": 0.9641194519160768,
+    "burning_now": 0.2928043931593135,
+    "new_affected_3": 0.35655234432492744,
+    "new_affected_6": 0.5684335803429245,
+    "expected_affected_cells": 695.5,
+    "sector_expected_affected": [
+     68.5,
+     39.7,
+     42.0,
+     70.1,
+     99.4,
+     131.2,
+     127.1,
+     117.5
+    ]
+   },
+   "truth_affected_cells": 569,
+   "truth_sector_affected": [
+    62,
+    25,
+    35,
+    54,
+    62,
+    118,
+    118,
+    95
+   ],
+   "seconds": 9.8
+  },
+  "42": {
+   "meanfield_D12": {
+    "affected_now": 0.7162772045735505,
+    "burning_now": 0.1077225826009576,
+    "new_affected_3": 0.047276979660719934,
+    "new_affected_6": 0.08494506861986986,
+    "expected_affected_cells": 2593.5,
+    "sector_expected_affected": [
+     364.6,
+     247.2,
+     246.0,
+     269.8,
+     312.5,
+     347.9,
+     350.4,
+     455.1
+    ]
+   },
+   "ensemble_D6": {
+    "affected_now": 0.9453183549742558,
+    "burning_now": 0.5046703397485858,
+    "new_affected_3": 0.34789117137553494,
+    "new_affected_6": 0.520868501146187,
+    "expected_affected_cells": 1341.0,
+    "sector_expected_affected": [
+     193.2,
+     99.6,
+     81.5,
+     125.0,
+     160.1,
+     196.1,
+     223.7,
+     261.8
+    ]
+   },
+   "ensemble_D9": {
+    "affected_now": 0.9458143987281231,
+    "burning_now": 0.4930567713604864,
+    "new_affected_3": 0.3527599950589568,
+    "new_affected_6": 0.5280914157710745,
+    "expected_affected_cells": 1381.2,
+    "sector_expected_affected": [
+     196.8,
+     106.6,
+     89.7,
+     129.3,
+     165.3,
+     201.1,
+     227.5,
+     264.8
+    ]
+   },
+   "ensemble_D12": {
+    "affected_now": 0.9441181729839171,
+    "burning_now": 0.43427116314446523,
+    "new_affected_3": 0.3546537409227365,
+    "new_affected_6": 0.5293192442194312,
+    "expected_affected_cells": 1388.8,
+    "sector_expected_affected": [
+     197.7,
+     107.1,
+     90.8,
+     129.8,
+     166.6,
+     202.3,
+     228.5,
+     265.9
+    ]
+   },
+   "ensemble_D18": {
+    "affected_now": 0.9441010987434111,
+    "burning_now": 0.26590415265161776,
+    "new_affected_3": 0.3544670383613554,
+    "new_affected_6": 0.5294775914618286,
+    "expected_affected_cells": 1391.5,
+    "sector_expected_affected": [
+     197.9,
+     107.4,
+     91.2,
+     129.9,
+     167.0,
+     202.8,
+     229.1,
+     266.3
+    ]
+   },
+   "truth_affected_cells": 1211,
+   "truth_sector_affected": [
+    212,
+    106,
+    100,
+    91,
+    84,
+    148,
+    224,
+    246
+   ],
+   "seconds": 13.1
+  },
+  "54": {
+   "meanfield_D12": {
+    "affected_now": 0.6798973261042223,
+    "burning_now": 0.09026171459900681,
+    "new_affected_3": 0.05122599918923396,
+    "new_affected_6": 0.0971400408959824,
+    "expected_affected_cells": 3601.7,
+    "sector_expected_affected": [
+     410.3,
+     465.8,
+     399.3,
+     468.4,
+     388.4,
+     516.2,
+     390.1,
+     563.3
+    ]
+   },
+   "ensemble_D6": {
+    "affected_now": 0.9583789243865267,
+    "burning_now": 0.34139984461587325,
+    "new_affected_3": 0.1372112339430935,
+    "new_affected_6": 0.25779874835061484,
+    "expected_affected_cells": 2329.9,
+    "sector_expected_affected": [
+     352.5,
+     208.0,
+     166.3,
+     219.0,
+     268.8,
+     323.1,
+     352.2,
+     439.9
+    ]
+   },
+   "ensemble_D9": {
+    "affected_now": 0.9541734474718463,
+    "burning_now": 0.36663307490794195,
+    "new_affected_3": 0.13457250807449445,
+    "new_affected_6": 0.2545160087669248,
+    "expected_affected_cells": 2394.2,
+    "sector_expected_affected": [
+     357.5,
+     217.9,
+     175.6,
+     225.7,
+     277.9,
+     333.5,
+     359.8,
+     446.4
+    ]
+   },
+   "ensemble_D12": {
+    "affected_now": 0.9552022400049547,
+    "burning_now": 0.3158524595430182,
+    "new_affected_3": 0.13346275737470367,
+    "new_affected_6": 0.2533929583471542,
+    "expected_affected_cells": 2406.8,
+    "sector_expected_affected": [
+     358.7,
+     219.1,
+     176.9,
+     227.0,
+     280.1,
+     335.4,
+     361.8,
+     447.9
+    ]
+   },
+   "ensemble_D18": {
+    "affected_now": 0.9528317989221662,
+    "burning_now": 0.20796641998344603,
+    "new_affected_3": 0.1332498730417382,
+    "new_affected_6": 0.2534521844074396,
+    "expected_affected_cells": 2411.7,
+    "sector_expected_affected": [
+     359.1,
+     219.3,
+     177.2,
+     227.4,
+     280.9,
+     336.4,
+     362.6,
+     448.6
+    ]
+   },
+   "truth_affected_cells": 2060,
+   "truth_sector_affected": [
+    345,
+    190,
+    186,
+    172,
+    150,
+    250,
+    371,
+    396
+   ],
+   "seconds": 16.1
+  },
+  "66": {
+   "meanfield_D12": {
+    "affected_now": 0.8075097559630012,
+    "burning_now": 0.11091052222918477,
+    "new_affected_3": 0.08527040737391704,
+    "new_affected_6": 0.15358585884314307,
+    "expected_affected_cells": 3856.8,
+    "sector_expected_affected": [
+     410.6,
+     566.8,
+     414.8,
+     571.8,
+     390.5,
+     545.5,
+     390.3,
+     566.6
+    ]
+   },
+   "ensemble_D6": {
+    "affected_now": 0.9705830155274127,
+    "burning_now": 0.268950075269986,
+    "new_affected_3": 0.1921695810985161,
+    "new_affected_6": 0.348985683727006,
+    "expected_affected_cells": 3138.6,
+    "sector_expected_affected": [
+     391.5,
+     308.0,
+     270.7,
+     390.6,
+     372.1,
+     497.4,
+     380.3,
+     527.8
+    ]
+   },
+   "ensemble_D9": {
+    "affected_now": 0.970559907695148,
+    "burning_now": 0.2845767926780906,
+    "new_affected_3": 0.1854573603744013,
+    "new_affected_6": 0.345045485331491,
+    "expected_affected_cells": 3215.6,
+    "sector_expected_affected": [
+     398.8,
+     320.8,
+     282.2,
+     398.5,
+     381.6,
+     508.5,
+     387.7,
+     537.5
+    ]
+   },
+   "ensemble_D12": {
+    "affected_now": 0.9718168718031631,
+    "burning_now": 0.31532849522416095,
+    "new_affected_3": 0.18419981094734938,
+    "new_affected_6": 0.34601566515249355,
+    "expected_affected_cells": 3233.7,
+    "sector_expected_affected": [
+     400.8,
+     322.3,
+     285.0,
+     400.1,
+     384.1,
+     511.2,
+     389.9,
+     540.3
+    ]
+   },
+   "ensemble_D18": {
+    "affected_now": 0.9709464226478535,
+    "burning_now": 0.3437050516767185,
+    "new_affected_3": 0.18427227532970922,
+    "new_affected_6": 0.34605962655154204,
+    "expected_affected_cells": 3241.0,
+    "sector_expected_affected": [
+     401.6,
+     323.1,
+     285.5,
+     400.6,
+     385.2,
+     512.2,
+     391.2,
+     541.6
+    ]
+   },
+   "truth_affected_cells": 2920,
+   "truth_sector_affected": [
+    385,
+    269,
+    282,
+    343,
+    296,
+    441,
+    388,
+    516
+   ],
+   "seconds": 18.9
+  }
+ },
+ "selection_on_cutoff_18": {
+  "score_mean_affected_burning_pr_auc": {
+   "meanfield_D12": 0.5847297413067136,
+   "ensemble_D6": 0.7715984202243512,
+   "ensemble_D9": 0.7656232633248922,
+   "ensemble_D12": 0.6914095283388726,
+   "ensemble_D18": 0.6222356715392556
+  },
+  "chosen_ensemble": "ensemble_D6"
+ },
+ "diagnostic_mean_over_30_66": {
+  "meanfield_D12": {
+   "affected_now": 0.7499917100484341,
+   "burning_now": 0.11576342224537492,
+   "new_affected_3": 0.053847256169664626,
+   "new_affected_6": 0.10098618381473859
+  },
+  "ensemble_D6": {
+   "affected_now": 0.9594869135805797,
+   "burning_now": 0.4083571203980555,
+   "new_affected_3": 0.25943701310083,
+   "new_affected_6": 0.42374984727707427
+  },
+  "ensemble_D9": {
+   "affected_now": 0.958593032839694,
+   "burning_now": 0.4328660960830303,
+   "new_affected_3": 0.25789036533333287,
+   "new_affected_6": 0.4241379311950045
+  },
+  "ensemble_D12": {
+   "affected_now": 0.9588871932346559,
+   "burning_now": 0.38999203174797203,
+   "new_affected_3": 0.25708544743792333,
+   "new_affected_6": 0.4243633498554652
+  },
+  "ensemble_D18": {
+   "affected_now": 0.9579996930573769,
+   "burning_now": 0.27759500436777396,
+   "new_affected_3": 0.25713538276443254,
+   "new_affected_6": 0.42435574569093365
+  }
+ },
+ "sectors": [
+  "N(+row)",
+  "NE",
+  "E(+col)",
+  "SE",
+  "S(-row)",
+  "SW",
+  "W(-col)",
+  "NW"
+ ]
+}

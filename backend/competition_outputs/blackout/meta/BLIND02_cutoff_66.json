@@ -1,0 +1,186 @@
+{
+ "weather": {
+  "latest_event_step": 66,
+  "wind_from_now": 171.8951556233792,
+  "wind_from_12_steps_earlier": 171.7517600291748,
+  "wind_shift_12": 0.1433955942044065,
+  "wind_ms_now": 7.778736111111112,
+  "wind_ms_change_12": -0.6384638888888876,
+  "stations_reporting": 64,
+  "packets_available": 1133,
+  "mean_latency_steps": 2.034421888790821,
+  "history": [
+   {
+    "event_step": 0,
+    "wind_from_deg": 68.72177060411977,
+    "wind_ms_median": 6.2964,
+    "n_packets": 46
+   },
+   {
+    "event_step": 3,
+    "wind_from_deg": 71.16370381567774,
+    "wind_ms_median": 6.784222222222223,
+    "n_packets": 45
+   },
+   {
+    "event_step": 6,
+    "wind_from_deg": 75.29622935594065,
+    "wind_ms_median": 7.16155,
+    "n_packets": 62
+   },
+   {
+    "event_step": 9,
+    "wind_from_deg": 75.34161749136173,
+    "wind_ms_median": 7.123722222222222,
+    "n_packets": 50
+   },
+   {
+    "event_step": 12,
+    "wind_from_deg": 79.96138599715825,
+    "wind_ms_median": 7.1673638888888895,
+    "n_packets": 52
+   },
+   {
+    "event_step": 15,
+    "wind_from_deg": 79.8918780069522,
+    "wind_ms_median": 7.675694444444445,
+    "n_packets": 54
+   },
+   {
+    "event_step": 18,
+    "wind_from_deg": 79.94489704837557,
+    "wind_ms_median": 8.057105555555555,
+    "n_packets": 40
+   },
+   {
+    "event_step": 21,
+    "wind_from_deg": 309.761186422307,
+    "wind_ms_median": 9.155105555555556,
+    "n_packets": 32
+   },
+   {
+    "event_step": 24,
+    "wind_from_deg": 322.4273792868681,
+    "wind_ms_median": 9.7613,
+    "n_packets": 41
+   },
+   {
+    "event_step": 27,
+    "wind_from_deg": 316.3189289261498,
+    "wind_ms_median": 9.897419444444445,
+    "n_packets": 39
+   },
+   {
+    "event_step": 30,
+    "wind_from_deg": 326.5670756387132,
+    "wind_ms_median": 9.7341,
+    "n_packets": 44
+   },
+   {
+    "event_step": 33,
+    "wind_from_deg": 326.9463252193873,
+    "wind_ms_median": 9.858136111111111,
+    "n_packets": 40
+   },
+   {
+    "event_step": 36,
+    "wind_from_deg": 318.9689870787869,
+    "wind_ms_median": 10.50855,
+    "n_packets": 38
+   },
+   {
+    "event_step": 39,
+    "wind_from_deg": 329.70896617372404,
+    "wind_ms_median": 9.650755555555556,
+    "n_packets": 40
+   },
+   {
+    "event_step": 42,
+    "wind_from_deg": 325.90140298698753,
+    "wind_ms_median": 9.951027777777778,
+    "n_packets": 38
+   },
+   {
+    "event_step": 45,
+    "wind_from_deg": 173.2479736055252,
+    "wind_ms_median": 9.235677777777777,
+    "n_packets": 42
+   },
+   {
+    "event_step": 48,
+    "wind_from_deg": 183.1536568702493,
+    "wind_ms_median": 8.924777777777777,
+    "n_packets": 42
+   },
+   {
+    "event_step": 51,
+    "wind_from_deg": 183.2742602810257,
+    "wind_ms_median": 9.0556,
+    "n_packets": 54
+   },
+   {
+    "event_step": 54,
+    "wind_from_deg": 171.7517600291748,
+    "wind_ms_median": 8.4172,
+    "n_packets": 60
+   },
+   {
+    "event_step": 57,
+    "wind_from_deg": 170.21246328738428,
+    "wind_ms_median": 7.8213,
+    "n_packets": 52
+   },
+   {
+    "event_step": 60,
+    "wind_from_deg": 169.634721856585,
+    "wind_ms_median": 8.3033,
+    "n_packets": 53
+   },
+   {
+    "event_step": 63,
+    "wind_from_deg": 172.49411347226985,
+    "wind_ms_median": 7.9707,
+    "n_packets": 47
+   },
+   {
+    "event_step": 66,
+    "wind_from_deg": 170.7609055272124,
+    "wind_ms_median": 7.3552,
+    "n_packets": 23
+   }
+  ]
+ },
+ "thermal_available_packets": 17104,
+ "thermal_valid_packets": 15993,
+ "thermal_cells_observed_last6": 736,
+ "by_source": {
+  "DRONE_A": {
+   "available": 3932,
+   "valid": 3676,
+   "mean_quality": 0.7895595756256801,
+   "mean_latency": 2.4832146490335707,
+   "last_event_step": 66
+  },
+  "DRONE_B": {
+   "available": 3823,
+   "valid": 3586,
+   "mean_quality": 0.7334665365309537,
+   "mean_latency": 2.4242741302641906,
+   "last_event_step": 66
+  },
+  "SAT_A": {
+   "available": 3916,
+   "valid": 3651,
+   "mean_quality": 0.7947304847986852,
+   "mean_latency": 2.393003064351379,
+   "last_event_step": 66
+  },
+  "GROUND_A": {
+   "available": 5433,
+   "valid": 5080,
+   "mean_quality": 0.7642106299212599,
+   "mean_latency": 2.4329099944781887,
+   "last_event_step": 66
+  }
+ }
+}

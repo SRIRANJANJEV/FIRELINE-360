@@ -1,0 +1,170 @@
+{
+  "selection_file": "selection.json",
+  "test_metrics": {
+    "n": 15967,
+    "positives": 744,
+    "base_rate": 0.04659610446546001,
+    "pr_auc": 0.27621688876896144,
+    "roc_auc": 0.8837009328696886,
+    "brier": 0.038138362098668485,
+    "threshold": 0.17508364664321363,
+    "precision": 0.274395329441201,
+    "recall": 0.4422043010752688,
+    "f1": 0.3386515697375193,
+    "confusion_matrix": {
+      "tn": 14353,
+      "fp": 870,
+      "fn": 415,
+      "tp": 329
+    }
+  },
+  "climatology_test_metrics": {
+    "n": 15967,
+    "positives": 744,
+    "base_rate": 0.04659610446546001,
+    "pr_auc": 0.20322125898342555,
+    "roc_auc": 0.8592565879021486,
+    "brier": 0.04008447568729343,
+    "threshold": 0.175,
+    "precision": 0.2712700369913687,
+    "recall": 0.2956989247311828,
+    "f1": 0.2829581993569132,
+    "confusion_matrix": {
+      "tn": 14632,
+      "fp": 591,
+      "fn": 524,
+      "tp": 220
+    }
+  },
+  "test_calibration_curve": [
+    {
+      "mean_predicted": 0.0006694261315327803,
+      "observed_rate": 0.0
+    },
+    {
+      "mean_predicted": 0.0012290869411173437,
+      "observed_rate": 0.0006261740763932373
+    },
+    {
+      "mean_predicted": 0.0020559639267683674,
+      "observed_rate": 0.0012531328320802004
+    },
+    {
+      "mean_predicted": 0.003377731422983236,
+      "observed_rate": 0.003757044458359424
+    },
+    {
+      "mean_predicted": 0.006106804154042226,
+      "observed_rate": 0.005635566687539136
+    },
+    {
+      "mean_predicted": 0.012507345298297277,
+      "observed_rate": 0.012531328320802004
+    },
+    {
+      "mean_predicted": 0.025768039624651417,
+      "observed_rate": 0.029430181590482152
+    },
+    {
+      "mean_predicted": 0.05322409490707035,
+      "observed_rate": 0.06015037593984962
+    },
+    {
+      "mean_predicted": 0.10731240400349716,
+      "observed_rate": 0.11521603005635567
+    },
+    {
+      "mean_predicted": 0.22463356941823567,
+      "observed_rate": 0.23731997495303694
+    }
+  ],
+  "per_cell_test": {
+    "r0c0": {
+      "positives": 14,
+      "pr_auc": 0.09962423252500467
+    },
+    "r0c1": {
+      "positives": 31,
+      "pr_auc": 0.1871204743002776
+    },
+    "r0c2": {
+      "positives": 101,
+      "pr_auc": 0.4204799797681758
+    },
+    "r0c3": {
+      "positives": 40,
+      "pr_auc": 0.18889606799111086
+    },
+    "r1c0": {
+      "positives": 37,
+      "pr_auc": 0.15598481944089188
+    },
+    "r1c1": {
+      "positives": 35,
+      "pr_auc": 0.19940045480741034
+    },
+    "r1c2": {
+      "positives": 91,
+      "pr_auc": 0.4602567003767947
+    },
+    "r1c3": {
+      "positives": 59,
+      "pr_auc": 0.4957466796527713
+    },
+    "r2c0": {
+      "positives": 14,
+      "pr_auc": 0.12009865536919123
+    },
+    "r2c1": {
+      "positives": 53,
+      "pr_auc": 0.3469607052844929
+    },
+    "r2c2": {
+      "positives": 55,
+      "pr_auc": 0.19470035691357163
+    },
+    "r2c3": {
+      "positives": 38,
+      "pr_auc": 0.12039359674534877
+    },
+    "r3c0": {
+      "positives": 9,
+      "pr_auc": 0.11500495940293853
+    },
+    "r3c1": {
+      "positives": 33,
+      "pr_auc": 0.11608004140014581
+    },
+    "r3c2": {
+      "positives": 64,
+      "pr_auc": 0.1857315722414215
+    },
+    "r3c3": {
+      "positives": 70,
+      "pr_auc": 0.24662691850840343
+    }
+  },
+  "per_year_test": {
+    "2024": {
+      "positives": 305,
+      "pr_auc": 0.37885347224752897,
+      "climatology_pr_auc": 0.2851208053760749
+    },
+    "2025": {
+      "positives": 222,
+      "pr_auc": 0.2401590381344147,
+      "climatology_pr_auc": 0.15764485841773945
+    },
+    "2026": {
+      "positives": 217,
+      "pr_auc": 0.19159382114447662,
+      "climatology_pr_auc": 0.18154428934140265
+    }
+  },
+  "gate": {
+    "pr_auc_at_least_2x_base_rate": true,
+    "roc_auc_at_least_0_70": true,
+    "beats_climatology_pr_auc": true,
+    "passed": true
+  }
+}

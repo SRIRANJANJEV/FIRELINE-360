@@ -1,0 +1,11 @@
+# /etc/systemd/system/fireline-backup.service  (run by fireline-backup.timer)
+[Unit]
+Description=FIRELINE 360 verified database backup
+
+[Service]
+Type=oneshot
+User=fireline
+WorkingDirectory=/opt/fireline360/backend
+EnvironmentFile=/opt/fireline360/backend/.env
+ExecStart=/opt/fireline360/backend/venv/bin/python -m app.platform.cli backup --label nightly
+ExecStartPost=/opt/fireline360/backend/venv/bin/python -m app.platform.cli prune-backups

@@ -1,0 +1,666 @@
+{
+ "method": "Greedy: fastest available unit takes the highest-probability reachable at-risk cell, then the nearest reachable at-risk cells up to capacity. Straight-line travel at unit speed; arrival must precede the forecast window; cooldown starts on arrival; unit relocates to its anchor cell.",
+ "disclaimer": "Decision support only. Suppression effectiveness is not modelled; no containment is implied or guaranteed.",
+ "plans": {
+  "18": {
+   "cutoff_minute": 180,
+   "candidate_cells": 185,
+   "min_probability": 0.2,
+   "assignments": [
+    {
+     "unit_id": "U4",
+     "status": "assigned",
+     "target_cells": [
+      "C2196",
+      "C2132",
+      "C2197",
+      "C2133",
+      "C2261",
+      "C2262"
+     ],
+     "anchor_cell": "C2196",
+     "travel_min": 51.9,
+     "arrival_minute": 231.9,
+     "available_again_minute": 256.9,
+     "predicted_risk_covered": 1.914
+    },
+    {
+     "unit_id": "U1",
+     "status": "assigned",
+     "target_cells": [
+      "C2339",
+      "C2338",
+      "C2275",
+      "C2402",
+      "C2276",
+      "C2211",
+      "C2401",
+      "C2277"
+     ],
+     "anchor_cell": "C2339",
+     "travel_min": 55.8,
+     "arrival_minute": 235.8,
+     "available_again_minute": 265.8,
+     "predicted_risk_covered": 2.287
+    },
+    {
+     "unit_id": "U6",
+     "status": "assigned",
+     "target_cells": [
+      "C1686",
+      "C1622",
+      "C1685",
+      "C1687",
+      "C1750",
+      "C1749",
+      "C1621",
+      "C1814",
+      "C1684"
+     ],
+     "anchor_cell": "C1686",
+     "travel_min": 26.8,
+     "arrival_minute": 206.8,
+     "available_again_minute": 241.8,
+     "predicted_risk_covered": 3.032
+    },
+    {
+     "unit_id": "U2",
+     "status": "assigned",
+     "target_cells": [
+      "C1374",
+      "C1438",
+      "C1439",
+      "C1311",
+      "C1309",
+      "C1376",
+      "C1246",
+      "C1440",
+      "C1312",
+      "C1244"
+     ],
+     "anchor_cell": "C1374",
+     "travel_min": 48.9,
+     "arrival_minute": 228.9,
+     "available_again_minute": 268.9,
+     "predicted_risk_covered": 2.956
+    },
+    {
+     "unit_id": "U3",
+     "status": "assigned",
+     "target_cells": [
+      "C1940",
+      "C1939",
+      "C1941",
+      "C2004",
+      "C1876",
+      "C2005",
+      "C2003",
+      "C1942",
+      "C1813",
+      "C2006",
+      "C2069",
+      "C2070"
+     ],
+     "anchor_cell": "C1940",
+     "travel_min": 55.1,
+     "arrival_minute": 235.1,
+     "available_again_minute": 280.1,
+     "predicted_risk_covered": 3.518
+    },
+    {
+     "unit_id": "U5",
+     "status": "assigned",
+     "target_cells": [
+      "C1304",
+      "C1303",
+      "C1240",
+      "C1367",
+      "C1302",
+      "C1433",
+      "C1242",
+      "C1434",
+      "C1430",
+      "C1496",
+      "C1307",
+      "C1371",
+      "C1495",
+      "C1498"
+     ],
+     "anchor_cell": "C1304",
+     "travel_min": 35.9,
+     "arrival_minute": 215.9,
+     "available_again_minute": 265.9,
+     "predicted_risk_covered": 3.625
+    }
+   ]
+  },
+  "30": {
+   "cutoff_minute": 300,
+   "candidate_cells": 291,
+   "min_probability": 0.2,
+   "assignments": [
+    {
+     "unit_id": "U4",
+     "status": "assigned",
+     "target_cells": [
+      "C2900",
+      "C2964",
+      "C2901",
+      "C2899",
+      "C2836",
+      "C2965"
+     ],
+     "anchor_cell": "C2900",
+     "travel_min": 11.0,
+     "arrival_minute": 311.0,
+     "available_again_minute": 336.0,
+     "predicted_risk_covered": 2.395
+    },
+    {
+     "unit_id": "U1",
+     "status": "assigned",
+     "target_cells": [
+      "C2190",
+      "C2254",
+      "C2189",
+      "C2191",
+      "C2125",
+      "C2255",
+      "C2318",
+      "C2188"
+     ],
+     "anchor_cell": "C2190",
+     "travel_min": 23.4,
+     "arrival_minute": 323.4,
+     "available_again_minute": 353.4,
+     "predicted_risk_covered": 3.077
+    },
+    {
+     "unit_id": "U6",
+     "status": "assigned",
+     "target_cells": [
+      "C0925",
+      "C0989",
+      "C0924",
+      "C0988",
+      "C0990",
+      "C0860",
+      "C1053",
+      "C0923",
+      "C0987"
+     ],
+     "anchor_cell": "C0925",
+     "travel_min": 16.3,
+     "arrival_minute": 316.3,
+     "available_again_minute": 351.3,
+     "predicted_risk_covered": 3.334
+    },
+    {
+     "unit_id": "U2",
+     "status": "assigned",
+     "target_cells": [
+      "C1110",
+      "C1174",
+      "C1111",
+      "C1109",
+      "C1047",
+      "C1108",
+      "C1172",
+      "C1048",
+      "C1236",
+      "C1049"
+     ],
+     "anchor_cell": "C1110",
+     "travel_min": 11.2,
+     "arrival_minute": 311.2,
+     "available_again_minute": 351.2,
+     "predicted_risk_covered": 3.121
+    },
+    {
+     "unit_id": "U3",
+     "status": "assigned",
+     "target_cells": [
+      "C3037",
+      "C3036",
+      "C2973",
+      "C3101",
+      "C3038",
+      "C3100",
+      "C2974",
+      "C3102",
+      "C2972",
+      "C3035",
+      "C3039",
+      "C2971"
+     ],
+     "anchor_cell": "C3037",
+     "travel_min": 27.5,
+     "arrival_minute": 327.5,
+     "available_again_minute": 372.5,
+     "predicted_risk_covered": 3.79
+    },
+    {
+     "unit_id": "U5",
+     "status": "assigned",
+     "target_cells": [
+      "C2852",
+      "C2788",
+      "C2853",
+      "C2851",
+      "C2916",
+      "C2787",
+      "C2789",
+      "C2724",
+      "C2723",
+      "C2786",
+      "C2725",
+      "C2722",
+      "C2660",
+      "C2659"
+     ],
+     "anchor_cell": "C2852",
+     "travel_min": 44.7,
+     "arrival_minute": 344.7,
+     "available_again_minute": 394.7,
+     "predicted_risk_covered": 4.352
+    }
+   ]
+  },
+  "42": {
+   "cutoff_minute": 420,
+   "candidate_cells": 665,
+   "min_probability": 0.2,
+   "assignments": [
+    {
+     "unit_id": "U4",
+     "status": "assigned",
+     "target_cells": [
+      "C2101",
+      "C2037",
+      "C2166",
+      "C2038",
+      "C2036",
+      "C2164"
+     ],
+     "anchor_cell": "C2101",
+     "travel_min": 35.5,
+     "arrival_minute": 455.5,
+     "available_again_minute": 480.5,
+     "predicted_risk_covered": 2.431
+    },
+    {
+     "unit_id": "U1",
+     "status": "assigned",
+     "target_cells": [
+      "C1781",
+      "C1780",
+      "C1782",
+      "C1717",
+      "C1718",
+      "C1844",
+      "C1716",
+      "C1653"
+     ],
+     "anchor_cell": "C1781",
+     "travel_min": 44.0,
+     "arrival_minute": 464.0,
+     "available_again_minute": 494.0,
+     "predicted_risk_covered": 3.033
+    },
+    {
+     "unit_id": "U6",
+     "status": "assigned",
+     "target_cells": [
+      "C0920",
+      "C0921",
+      "C0856",
+      "C0919",
+      "C0857",
+      "C0855",
+      "C1048",
+      "C0792",
+      "C0854"
+     ],
+     "anchor_cell": "C0920",
+     "travel_min": 5.9,
+     "arrival_minute": 425.9,
+     "available_again_minute": 460.9,
+     "predicted_risk_covered": 3.034
+    },
+    {
+     "unit_id": "U2",
+     "status": "assigned",
+     "target_cells": [
+      "C0607",
+      "C0606",
+      "C0543",
+      "C0608",
+      "C0671",
+      "C0542",
+      "C0544",
+      "C0670",
+      "C0672",
+      "C0605"
+     ],
+     "anchor_cell": "C0607",
+     "travel_min": 15.1,
+     "arrival_minute": 435.1,
+     "available_again_minute": 475.1,
+     "predicted_risk_covered": 3.422
+    },
+    {
+     "unit_id": "U3",
+     "status": "assigned",
+     "target_cells": [
+      "C3609",
+      "C3608",
+      "C3610",
+      "C3673",
+      "C3672",
+      "C3546",
+      "C3481",
+      "C3547",
+      "C3543",
+      "C3675",
+      "C3735",
+      "C3739"
+     ],
+     "anchor_cell": "C3609",
+     "travel_min": 14.1,
+     "arrival_minute": 434.1,
+     "available_again_minute": 479.1,
+     "predicted_risk_covered": 3.785
+    },
+    {
+     "unit_id": "U5",
+     "status": "assigned",
+     "target_cells": [
+      "C0751",
+      "C0687",
+      "C0750",
+      "C0752",
+      "C0815",
+      "C0814",
+      "C0686",
+      "C0816",
+      "C0753",
+      "C0879",
+      "C0685",
+      "C0880",
+      "C0813",
+      "C0881"
+     ],
+     "anchor_cell": "C0751",
+     "travel_min": 58.0,
+     "arrival_minute": 478.0,
+     "available_again_minute": 528.0,
+     "predicted_risk_covered": 4.187
+    }
+   ]
+  },
+  "54": {
+   "cutoff_minute": 540,
+   "candidate_cells": 732,
+   "min_probability": 0.2,
+   "assignments": [
+    {
+     "unit_id": "U4",
+     "status": "assigned",
+     "target_cells": [
+      "C3752",
+      "C3688",
+      "C3751",
+      "C3816",
+      "C3753",
+      "C3689"
+     ],
+     "anchor_cell": "C3752",
+     "travel_min": 29.1,
+     "arrival_minute": 569.1,
+     "available_again_minute": 594.1,
+     "predicted_risk_covered": 2.719
+    },
+    {
+     "unit_id": "U1",
+     "status": "assigned",
+     "target_cells": [
+      "C1020",
+      "C0956",
+      "C1021",
+      "C1084",
+      "C1019",
+      "C1083",
+      "C0955",
+      "C0957"
+     ],
+     "anchor_cell": "C1020",
+     "travel_min": 15.4,
+     "arrival_minute": 555.4,
+     "available_again_minute": 585.4,
+     "predicted_risk_covered": 2.96
+    },
+    {
+     "unit_id": "U6",
+     "status": "assigned",
+     "target_cells": [
+      "C0902",
+      "C0901",
+      "C0838",
+      "C0839",
+      "C0904",
+      "C0840",
+      "C1029",
+      "C0711",
+      "C1093"
+     ],
+     "anchor_cell": "C0902",
+     "travel_min": 21.2,
+     "arrival_minute": 561.2,
+     "available_again_minute": 596.2,
+     "predicted_risk_covered": 2.646
+    },
+    {
+     "unit_id": "U2",
+     "status": "assigned",
+     "target_cells": [
+      "C1851",
+      "C1850",
+      "C1852",
+      "C1787",
+      "C1786",
+      "C1723",
+      "C1979",
+      "C1724",
+      "C1785",
+      "C1913"
+     ],
+     "anchor_cell": "C1851",
+     "travel_min": 42.3,
+     "arrival_minute": 582.3,
+     "available_again_minute": 622.3,
+     "predicted_risk_covered": 2.885
+    },
+    {
+     "unit_id": "U3",
+     "status": "assigned",
+     "target_cells": [
+      "C3872",
+      "C3936",
+      "C3871",
+      "C3873",
+      "C3809",
+      "C3807",
+      "C3937",
+      "C3935",
+      "C3870",
+      "C3744",
+      "C3874",
+      "C4001"
+     ],
+     "anchor_cell": "C3872",
+     "travel_min": 11.5,
+     "arrival_minute": 551.5,
+     "available_again_minute": 596.5,
+     "predicted_risk_covered": 5.023
+    },
+    {
+     "unit_id": "U5",
+     "status": "assigned",
+     "target_cells": [
+      "C1339",
+      "C1403",
+      "C1275",
+      "C1340",
+      "C1402",
+      "C1274",
+      "C1404",
+      "C1276",
+      "C1211",
+      "C1467",
+      "C1212",
+      "C1273",
+      "C1405",
+      "C1210"
+     ],
+     "anchor_cell": "C1339",
+     "travel_min": 25.0,
+     "arrival_minute": 565.0,
+     "available_again_minute": 615.0,
+     "predicted_risk_covered": 4.084
+    }
+   ]
+  },
+  "66": {
+   "cutoff_minute": 660,
+   "candidate_cells": 532,
+   "min_probability": 0.2,
+   "assignments": [
+    {
+     "unit_id": "U4",
+     "status": "assigned",
+     "target_cells": [
+      "C3894",
+      "C3958",
+      "C3893",
+      "C3831",
+      "C3957",
+      "C3829"
+     ],
+     "anchor_cell": "C3894",
+     "travel_min": 14.1,
+     "arrival_minute": 674.1,
+     "available_again_minute": 699.1,
+     "predicted_risk_covered": 2.181
+    },
+    {
+     "unit_id": "U1",
+     "status": "assigned",
+     "target_cells": [
+      "C0303",
+      "C0239",
+      "C0302",
+      "C0367",
+      "C0304",
+      "C0368",
+      "C0366",
+      "C0238"
+     ],
+     "anchor_cell": "C0303",
+     "travel_min": 18.9,
+     "arrival_minute": 678.9,
+     "available_again_minute": 708.9,
+     "predicted_risk_covered": 2.86
+    },
+    {
+     "unit_id": "U6",
+     "status": "assigned",
+     "target_cells": [
+      "C1280",
+      "C1216",
+      "C1153",
+      "C1472",
+      "C1024",
+      "C0960",
+      "C0961",
+      "C0896",
+      "C0832"
+     ],
+     "anchor_cell": "C1280",
+     "travel_min": 10.0,
+     "arrival_minute": 670.0,
+     "available_again_minute": 705.0,
+     "predicted_risk_covered": 2.734
+    },
+    {
+     "unit_id": "U2",
+     "status": "assigned",
+     "target_cells": [
+      "C2554",
+      "C2490",
+      "C2555",
+      "C2491",
+      "C2619",
+      "C2426",
+      "C2556",
+      "C2682",
+      "C2681",
+      "C2616"
+     ],
+     "anchor_cell": "C2554",
+     "travel_min": 13.8,
+     "arrival_minute": 673.8,
+     "available_again_minute": 713.8,
+     "predicted_risk_covered": 2.932
+    },
+    {
+     "unit_id": "U3",
+     "status": "assigned",
+     "target_cells": [
+      "C4073",
+      "C4074",
+      "C3945",
+      "C4075",
+      "C3947",
+      "C4076",
+      "C4012",
+      "C3948",
+      "C4069",
+      "C4013",
+      "C3884",
+      "C3949"
+     ],
+     "anchor_cell": "C4073",
+     "travel_min": 13.6,
+     "arrival_minute": 673.6,
+     "available_again_minute": 718.6,
+     "predicted_risk_covered": 3.461
+    },
+    {
+     "unit_id": "U5",
+     "status": "assigned",
+     "target_cells": [
+      "C0891",
+      "C0890",
+      "C0827",
+      "C0955",
+      "C1019",
+      "C0763",
+      "C0829",
+      "C0957",
+      "C1020",
+      "C1018",
+      "C0764",
+      "C1021",
+      "C0894",
+      "C0888"
+     ],
+     "anchor_cell": "C0891",
+     "travel_min": 11.7,
+     "arrival_minute": 671.7,
+     "available_again_minute": 721.7,
+     "predicted_risk_covered": 4.181
+    }
+   ]
+  }
+ }
+}

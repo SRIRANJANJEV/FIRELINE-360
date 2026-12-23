@@ -1,0 +1,35 @@
+{
+ "ddl_postgresql": {
+  "tables": 20,
+  "compiled": 20,
+  "failed": {}
+ },
+ "sqlite_specific_code": {
+  "BEGIN IMMEDIATE (SQLite locking)": [
+   "app/api/routes/health.py (1)",
+   "app/platform/maintenance.py (1)"
+  ],
+  "sqlite:/// URL handling": [
+   "app/api/routes/health.py (1)",
+   "app/core/config.py (3)",
+   "app/core/filesecurity.py (2)",
+   "app/platform/maintenance.py (3)"
+  ],
+  "PRAGMA statements": [
+   "app/core/database.py (3)",
+   "app/platform/maintenance.py (3)",
+   "app/platform/migrations.py (1)"
+  ],
+  "sqlite3 module (driver-specific code)": [
+   "app/platform/maintenance.py (8)",
+   "app/platform/migrations.py (3)"
+  ],
+  "qmark '?' placeholders in exec_driver_sql (psycopg uses %s)": [
+   "app/platform/migrations.py (4)"
+  ],
+  "SQLite triggers / RAISE(ABORT)": [
+   "app/platform/migrations.py (2)"
+  ]
+ },
+ "verdict": "ORM schema compiles for PostgreSQL; runtime support NOT implemented: migrations, maintenance (backup/restore/integrity), audit immutability triggers and readiness use SQLite-specific code listed above. Not executed against a PostgreSQL server (none available)."
+}

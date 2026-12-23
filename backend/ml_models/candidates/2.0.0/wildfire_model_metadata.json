@@ -1,0 +1,140 @@
+{
+  "model_version": "2.0.0",
+  "model_name": "hgb_lr0.05_leaves31_msl50",
+  "model_family": "hist_gradient_boosting",
+  "trained_at_utc": "2026-12-22T11:50:24.210608Z",
+  "validated": true,
+  "acceptance_gate": {
+    "pr_auc_at_least_2x_base_rate": true,
+    "roc_auc_at_least_0_70": true,
+    "beats_climatology_pr_auc": true,
+    "passed": true
+  },
+  "target": "Probability that >=1 nominal/high-confidence VIIRS S-NPP satellite thermal anomaly is detected in a 0.25\u00b0 cell on UTC day D",
+  "not_a": "Not a probability of a confirmed wildfire; not a fire-spread, severity or safety model",
+  "feature_columns": [
+    "t_max_lag1",
+    "rh_min_lag1",
+    "wind_max_lag1",
+    "precip_lag1",
+    "et0_lag1",
+    "t_max_mean_7d",
+    "rh_min_mean_7d",
+    "rh_mean_mean_7d",
+    "precip_sum_7d",
+    "precip_sum_30d",
+    "et0_sum_7d",
+    "days_since_rain",
+    "doy_sin",
+    "doy_cos",
+    "cell_lat",
+    "cell_lon"
+  ],
+  "decision_threshold": 0.17508364664321363,
+  "decision_threshold_method": "max F1 on pooled calibrated out-of-fold predictions 2017-2023",
+  "test_metrics": {
+    "n": 15967,
+    "positives": 744,
+    "base_rate": 0.04659610446546001,
+    "pr_auc": 0.27621688876896144,
+    "roc_auc": 0.8837009328696886,
+    "brier": 0.038138362098668485,
+    "threshold": 0.17508364664321363,
+    "precision": 0.274395329441201,
+    "recall": 0.4422043010752688,
+    "f1": 0.3386515697375193,
+    "confusion_matrix": {
+      "tn": 14353,
+      "fp": 870,
+      "fn": 415,
+      "tp": 329
+    }
+  },
+  "climatology_test_metrics": {
+    "n": 15967,
+    "positives": 744,
+    "base_rate": 0.04659610446546001,
+    "pr_auc": 0.20322125898342555,
+    "roc_auc": 0.8592565879021486,
+    "brier": 0.04008447568729343,
+    "threshold": 0.175,
+    "precision": 0.2712700369913687,
+    "recall": 0.2956989247311828,
+    "f1": 0.2829581993569132,
+    "confusion_matrix": {
+      "tn": 14632,
+      "fp": 591,
+      "fn": 524,
+      "tp": 220
+    }
+  },
+  "selection_protocol": "rolling-origin validation 2017-2023, paired one-SE rule; test years never used for selection",
+  "test_set_note": "Test years (>=2024) were also used to evaluate v1 and were inspected then; v2 selection did not use them.",
+  "dataset": {
+    "period": {
+      "start": "2013-01-01",
+      "end": "2026-09-30"
+    },
+    "region": {
+      "name": "Nilgiris",
+      "bbox_west_south_east_north": "76.0,11.0,77.0,12.0",
+      "grid_step_deg": 0.25,
+      "n_cells": 16
+    },
+    "label_source": {
+      "provider": "NASA FIRMS",
+      "product": "VIIRS_SNPP_SP",
+      "api": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+      "label_definition": "1 if >=1 nominal/high-confidence VIIRS S-NPP detection in the cell on UTC day D; 0 if no detection; low-confidence-only cell-days dropped",
+      "caveat": "Satellite thermal anomalies, not confirmed wildfires. 0 means nothing detected, not no fire.",
+      "detections_in_bbox": 9904
+    },
+    "feature_source": {
+      "provider": "Open-Meteo historical archive (ERA5-based reanalysis)",
+      "api": "https://archive-api.open-meteo.com/v1/archive",
+      "leakage_rule": "features for day D use weather from D-1 and earlier only",
+      "feature_columns": [
+        "t_max_lag1",
+        "rh_min_lag1",
+        "wind_max_lag1",
+        "precip_lag1",
+        "et0_lag1",
+        "t_max_mean_7d",
+        "rh_min_mean_7d",
+        "rh_mean_mean_7d",
+        "precip_sum_7d",
+        "precip_sum_30d",
+        "et0_sum_7d",
+        "days_since_rain",
+        "doy_sin",
+        "doy_cos",
+        "cell_lat",
+        "cell_lon"
+      ]
+    },
+    "rows": 80022,
+    "positives": 3124,
+    "positive_rate": 0.039039264202344354,
+    "sha256": "81799d42a1f039a1c7032ca4419053057f5d61972f6c40584cacd0ff8d35a2c5"
+  },
+  "split": {
+    "development": "<= 2023",
+    "validation_folds": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "test": ">= 2024"
+  },
+  "sklearn_version": "1.10.0",
+  "known_limitations": [
+    "Training features use ERA5-based reanalysis; live inference uses Open-Meteo forecast-model data (distribution shift).",
+    "Labels come from one sensor (VIIRS S-NPP); clouds and overpass timing cause missed detections.",
+    "0.25\u00b0 cells (~28 km) are coarse; predictions are regional likelihoods, not point forecasts.",
+    "Skill over seasonal climatology is modest; use probabilities to rank cells/days, not as alarms."
+  ]
+}

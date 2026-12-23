@@ -1,0 +1,90 @@
+{
+ "weather": {
+  "latest_event_step": 18,
+  "wind_from_now": 71.0842140766375,
+  "wind_from_12_steps_earlier": 72.13447154779556,
+  "wind_shift_12": -1.0502574711580621,
+  "wind_ms_now": 7.490388888888889,
+  "wind_ms_change_12": 0.7829444444444444,
+  "stations_reporting": 64,
+  "packets_available": 357,
+  "mean_latency_steps": 1.9439775910364145,
+  "history": [
+   {
+    "event_step": 0,
+    "wind_from_deg": 69.73831433373665,
+    "wind_ms_median": 6.4343,
+    "n_packets": 55
+   },
+   {
+    "event_step": 3,
+    "wind_from_deg": 73.06185677041935,
+    "wind_ms_median": 6.50375,
+    "n_packets": 56
+   },
+   {
+    "event_step": 6,
+    "wind_from_deg": 72.13447154779556,
+    "wind_ms_median": 6.7074444444444445,
+    "n_packets": 54
+   },
+   {
+    "event_step": 9,
+    "wind_from_deg": 72.66165402812774,
+    "wind_ms_median": 6.881375,
+    "n_packets": 51
+   },
+   {
+    "event_step": 12,
+    "wind_from_deg": 76.1257181305043,
+    "wind_ms_median": 6.914277777777778,
+    "n_packets": 52
+   },
+   {
+    "event_step": 15,
+    "wind_from_deg": 74.14093326348556,
+    "wind_ms_median": 7.1105,
+    "n_packets": 45
+   },
+   {
+    "event_step": 18,
+    "wind_from_deg": 62.27407982529416,
+    "wind_ms_median": 7.662833333333334,
+    "n_packets": 16
+   }
+  ]
+ },
+ "thermal_available_packets": 4948,
+ "thermal_valid_packets": 4636,
+ "thermal_cells_observed_last6": 731,
+ "by_source": {
+  "DRONE_A": {
+   "available": 1175,
+   "valid": 1105,
+   "mean_quality": 0.7958570135746607,
+   "mean_latency": 2.068085106382979,
+   "last_event_step": 18
+  },
+  "DRONE_B": {
+   "available": 1154,
+   "valid": 1079,
+   "mean_quality": 0.8044689527340129,
+   "mean_latency": 2.181109185441941,
+   "last_event_step": 18
+  },
+  "SAT_A": {
+   "available": 1229,
+   "valid": 1154,
+   "mean_quality": 0.7921637781629115,
+   "mean_latency": 2.132628152969894,
+   "last_event_step": 18
+  },
+  "GROUND_A": {
+   "available": 1390,
+   "valid": 1298,
+   "mean_quality": 0.7882465331278891,
+   "mean_latency": 2.0115107913669066,
+   "last_event_step": 18
+  }
+ }
+}

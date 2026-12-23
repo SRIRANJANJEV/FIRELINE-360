@@ -1,0 +1,26 @@
+# /etc/systemd/system/fireline-backend.service
+# One worker: SQLite + in-process rate limiting/alert throttling assume a single process. Scale with PostgreSQL first.
+[Unit]
+Description=FIRELINE 360 API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fireline
+Group=fireline
+WorkingDirectory=/opt/fireline360/backend
+EnvironmentFile=/opt/fireline360/backend/.env
+ExecStart=/opt/fireline360/backend/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-graceful-shutdown 20
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/fireline360/backend/data
+
+[Install]
+WantedBy=multi-user.target

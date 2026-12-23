@@ -1,0 +1,19 @@
+{
+  "method": "bootstrap over test days (1000 resamples, seed 0); reporting only, not used for selection",
+  "v2_minus_climatology_pr_auc": {
+    "point": 0.07299562978553589,
+    "ci95": [
+      0.0505397757030197,
+      0.09880566171453553
+    ],
+    "p_le_0": 0.0
+  },
+  "v2_minus_v1_pr_auc": {
+    "point": 0.033523323380400066,
+    "ci95": [
+      0.019945848954166075,
+      0.04962264708903301
+    ],
+    "p_le_0": 0.0
+  }
+}

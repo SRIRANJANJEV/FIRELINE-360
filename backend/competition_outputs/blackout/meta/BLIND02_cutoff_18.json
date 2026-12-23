@@ -1,0 +1,90 @@
+{
+ "weather": {
+  "latest_event_step": 18,
+  "wind_from_now": 79.48987169039414,
+  "wind_from_12_steps_earlier": 75.29622935594065,
+  "wind_shift_12": 4.1936423344535,
+  "wind_ms_now": 7.65738888888889,
+  "wind_ms_change_12": 0.4958388888888896,
+  "stations_reporting": 64,
+  "packets_available": 337,
+  "mean_latency_steps": 1.6617210682492582,
+  "history": [
+   {
+    "event_step": 0,
+    "wind_from_deg": 68.72177060411977,
+    "wind_ms_median": 6.2964,
+    "n_packets": 46
+   },
+   {
+    "event_step": 3,
+    "wind_from_deg": 71.16370381567774,
+    "wind_ms_median": 6.784222222222223,
+    "n_packets": 45
+   },
+   {
+    "event_step": 6,
+    "wind_from_deg": 75.29622935594065,
+    "wind_ms_median": 7.16155,
+    "n_packets": 62
+   },
+   {
+    "event_step": 9,
+    "wind_from_deg": 75.79123613302271,
+    "wind_ms_median": 7.146961111111111,
+    "n_packets": 49
+   },
+   {
+    "event_step": 12,
+    "wind_from_deg": 79.47267050026382,
+    "wind_ms_median": 7.1673638888888895,
+    "n_packets": 49
+   },
+   {
+    "event_step": 15,
+    "wind_from_deg": 79.32167969228284,
+    "wind_ms_median": 7.709361111111111,
+    "n_packets": 40
+   },
+   {
+    "event_step": 18,
+    "wind_from_deg": 80.05524815120621,
+    "wind_ms_median": 7.351805555555556,
+    "n_packets": 12
+   }
+  ]
+ },
+ "thermal_available_packets": 4971,
+ "thermal_valid_packets": 4630,
+ "thermal_cells_observed_last6": 717,
+ "by_source": {
+  "DRONE_A": {
+   "available": 1158,
+   "valid": 1073,
+   "mean_quality": 0.7921817334575955,
+   "mean_latency": 2.109671848013817,
+   "last_event_step": 18
+  },
+  "DRONE_B": {
+   "available": 1158,
+   "valid": 1084,
+   "mean_quality": 0.793319188191882,
+   "mean_latency": 2.1018998272884284,
+   "last_event_step": 18
+  },
+  "SAT_A": {
+   "available": 1248,
+   "valid": 1147,
+   "mean_quality": 0.7970636442894508,
+   "mean_latency": 2.139423076923077,
+   "last_event_step": 18
+  },
+  "GROUND_A": {
+   "available": 1407,
+   "valid": 1326,
+   "mean_quality": 0.7879004524886879,
+   "mean_latency": 1.950959488272921,
+   "last_event_step": 18
+  }
+ }
+}

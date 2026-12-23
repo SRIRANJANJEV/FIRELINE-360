@@ -1,0 +1,125 @@
+{
+ "checks": {
+  "raw_inputs_unchanged": {
+   "files": 10,
+   "mismatched": [],
+   "ok": true
+  },
+  "stored_outputs_unchanged": {
+   "files": 38,
+   "mismatched": [],
+   "ok": true
+  },
+  "reproducibility": {
+   "checkpoints": [
+    {
+     "checkpoint": "CAL01@42",
+     "seed": 1042,
+     "runs": 400,
+     "max_abs_difference": 0.0,
+     "bitwise_identical": true,
+     "seconds": 7.0
+    },
+    {
+     "checkpoint": "BLIND01@42",
+     "seed": 1042,
+     "runs": 400,
+     "max_abs_difference": 0.0,
+     "bitwise_identical": true,
+     "seconds": 6.8
+    }
+   ],
+   "ok": true
+  },
+  "blind_protection": {
+   "scenarios_with_ground_truth": [
+    "CAL01"
+   ],
+   "ok": true,
+   "note": "BLIND01/BLIND02 have no labels on disk; their outputs are unevaluated inference."
+  },
+  "availability_gate": {
+   "checkpoints": [
+    {
+     "checkpoint": "CAL01@18",
+     "max_available_step": 18,
+     "ok": true
+    },
+    {
+     "checkpoint": "CAL01@30",
+     "max_available_step": 30,
+     "ok": true
+    },
+    {
+     "checkpoint": "CAL01@42",
+     "max_available_step": 42,
+     "ok": true
+    },
+    {
+     "checkpoint": "CAL01@54",
+     "max_available_step": 54,
+     "ok": true
+    },
+    {
+     "checkpoint": "CAL01@66",
+     "max_available_step": 66,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND01@18",
+     "max_available_step": 18,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND01@30",
+     "max_available_step": 30,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND01@42",
+     "max_available_step": 42,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND01@54",
+     "max_available_step": 54,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND01@66",
+     "max_available_step": 66,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND02@18",
+     "max_available_step": 18,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND02@30",
+     "max_available_step": 30,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND02@42",
+     "max_available_step": 42,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND02@54",
+     "max_available_step": 54,
+     "ok": true
+    },
+    {
+     "checkpoint": "BLIND02@66",
+     "max_available_step": 66,
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "note": null
+  }
+ },
+ "runtime_seconds": 13.9,
+ "ok": true
+}

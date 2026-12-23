@@ -1,0 +1,237 @@
+{
+ "protocol": "Experiment 2: thermal data assimilation for the stochastic ensemble (CAL01 only).\n\nUsage (from backend/):  python -m app.competition.blackout.experiments.assimilation\n\nPre-registered protocol (written before running):\n- Ensemble: 400 runs, burn duration D=6 (selected on CAL01 cutoff 18 in experiment physics_v2).\n- Each run is weighted by exp(tau * quality-weighted thermal log-likelihood) of the packets AVAILABLE at the cutoff\n  (data.available, available_step <= cutoff). tau in {0, 0.03, 0.1, 0.3, 1.0}; tau = 0 is the plain ensemble.\n- tau is selected ONLY on CAL01 cutoff 18 by mean PR-AUC over the four targets. Cutoffs 30-66 are diagnostics.\n- Candidate C (no fitting): equal-weight mean of the deployed v1 forward-out-of-fold probability and the selected\n  ensemble, evaluated on 30-66 only (v1 has no out-of-fold prediction at 18).\nOutput: competition_outputs/blackout_analysis/assimilation.json\n",
+ "checkpoints": {
+  "18": {
+   "tau_0.0": {
+    "affected_now": 0.9277379511046512,
+    "burning_now": 0.6209056191595198,
+    "new_affected_3": 0.38325237787432287,
+    "new_affected_6": 0.5672292739915303,
+    "effective_runs": 400.0
+   },
+   "tau_0.03": {
+    "affected_now": 0.9322463626500049,
+    "burning_now": 0.6558879786163195,
+    "new_affected_3": 0.453667260210087,
+    "new_affected_6": 0.6283054689818436,
+    "effective_runs": 326.2
+   },
+   "tau_0.1": {
+    "affected_now": 0.9367222614872404,
+    "burning_now": 0.6855288188152194,
+    "new_affected_3": 0.505177423156393,
+    "new_affected_6": 0.6791417516059968,
+    "effective_runs": 108.6
+   },
+   "tau_0.3": {
+    "affected_now": 0.922338366570723,
+    "burning_now": 0.6817362827434685,
+    "new_affected_3": 0.4292888113419119,
+    "new_affected_6": 0.6463788402288239,
+    "effective_runs": 4.1
+   },
+   "tau_1.0": {
+    "affected_now": 0.9116882570980419,
+    "burning_now": 0.6667875546937787,
+    "new_affected_3": 0.41233374892851005,
+    "new_affected_6": 0.6142117660862515,
+    "effective_runs": 1.0
+   },
+   "seconds": 3.6
+  },
+  "30": {
+   "tau_0.0": {
+    "affected_now": 0.9664336506756175,
+    "burning_now": 0.49984067756807316,
+    "new_affected_3": 0.33593464605032,
+    "new_affected_6": 0.5296973896566024,
+    "effective_runs": 400.0
+   },
+   "tau_0.03": {
+    "affected_now": 0.9676921449580631,
+    "burning_now": 0.6018273700086976,
+    "new_affected_3": 0.3282602398053329,
+    "new_affected_6": 0.5775025100291625,
+    "effective_runs": 85.8
+   },
+   "tau_0.1": {
+    "affected_now": 0.9497418835630622,
+    "burning_now": 0.514941803443136,
+    "new_affected_3": 0.2583006301873327,
+    "new_affected_6": 0.4608393243960118,
+    "effective_runs": 1.3
+   },
+   "tau_0.3": {
+    "affected_now": 0.9324274638965019,
+    "burning_now": 0.44699629855980805,
+    "new_affected_3": 0.2314702744945381,
+    "new_affected_6": 0.389574051349546,
+    "effective_runs": 1.0
+   },
+   "tau_1.0": {
+    "affected_now": 0.8555496968097526,
+    "burning_now": 0.39266917060872314,
+    "new_affected_3": 0.1961007107218537,
+    "new_affected_6": 0.34004987045472773,
+    "effective_runs": 1.0
+   },
+   "seconds": 5.1
+  },
+  "42": {
+   "tau_0.0": {
+    "affected_now": 0.9421450775272185,
+    "burning_now": 0.498806659683419,
+    "new_affected_3": 0.337500018948016,
+    "new_affected_6": 0.5193632615732385,
+    "effective_runs": 400.0
+   },
+   "tau_0.03": {
+    "affected_now": 0.9462110109343729,
+    "burning_now": 0.5028833553871597,
+    "new_affected_3": 0.27706153839369896,
+    "new_affected_6": 0.45421208560561,
+    "effective_runs": 17.2
+   },
+   "tau_0.1": {
+    "affected_now": 0.94079116168504,
+    "burning_now": 0.4528702320949833,
+    "new_affected_3": 0.24139465631909904,
+    "new_affected_6": 0.4022009551700161,
+    "effective_runs": 1.1
+   },
+   "tau_0.3": {
+    "affected_now": 0.9389466931664947,
+    "burning_now": 0.4434189426632711,
+    "new_affected_3": 0.23681040231303596,
+    "new_affected_6": 0.3923291646247124,
+    "effective_runs": 1.0
+   },
+   "tau_1.0": {
+    "affected_now": 0.8710967358776567,
+    "burning_now": 0.4102067169985764,
+    "new_affected_3": 0.22734883670114966,
+    "new_affected_6": 0.355139118510702,
+    "effective_runs": 1.0
+   },
+   "seconds": 6.7
+  },
+  "54": {
+   "tau_0.0": {
+    "affected_now": 0.9583647246305331,
+    "burning_now": 0.3309537744105005,
+    "new_affected_3": 0.13865291674479613,
+    "new_affected_6": 0.2518512031576622,
+    "effective_runs": 400.0
+   },
+   "tau_0.03": {
+    "affected_now": 0.9628232968921516,
+    "burning_now": 0.37663803387831674,
+    "new_affected_3": 0.16409928189524828,
+    "new_affected_6": 0.33071229031396226,
+    "effective_runs": 10.7
+   },
+   "tau_0.1": {
+    "affected_now": 0.9602016629151241,
+    "burning_now": 0.3502729276033915,
+    "new_affected_3": 0.1656263770207168,
+    "new_affected_6": 0.3302943809500264,
+    "effective_runs": 1.7
+   },
+   "tau_0.3": {
+    "affected_now": 0.9585200226837745,
+    "burning_now": 0.3458128186116265,
+    "new_affected_3": 0.16545768227401492,
+    "new_affected_6": 0.3290574328176653,
+    "effective_runs": 1.1
+   },
+   "tau_1.0": {
+    "affected_now": 0.9104838525168053,
+    "burning_now": 0.3255498497144734,
+    "new_affected_3": 0.16660896680731566,
+    "new_affected_6": 0.3330584378532914,
+    "effective_runs": 1.0
+   },
+   "seconds": 8.4
+  },
+  "66": {
+   "tau_0.0": {
+    "affected_now": 0.9710782019657057,
+    "burning_now": 0.25763037374856085,
+    "new_affected_3": 0.18728167994318828,
+    "new_affected_6": 0.3401442712246727,
+    "effective_runs": 400.0
+   },
+   "tau_0.03": {
+    "affected_now": 0.9726109300114043,
+    "burning_now": 0.29361091638283976,
+    "new_affected_3": 0.24820818454486032,
+    "new_affected_6": 0.37619060183457004,
+    "effective_runs": 3.0
+   },
+   "tau_0.1": {
+    "affected_now": 0.9712381026404543,
+    "burning_now": 0.29326183418209345,
+    "new_affected_3": 0.24569324544070786,
+    "new_affected_6": 0.36546662287220083,
+    "effective_runs": 1.0
+   },
+   "tau_0.3": {
+    "affected_now": 0.9500993866483574,
+    "burning_now": 0.29325503104380785,
+    "new_affected_3": 0.24382880484266767,
+    "new_affected_6": 0.36469302105466195,
+    "effective_runs": 1.0
+   },
+   "tau_1.0": {
+    "affected_now": 0.9118756960442638,
+    "burning_now": 0.2865845253894804,
+    "new_affected_3": 0.21803043681313408,
+    "new_affected_6": 0.3590249282400998,
+    "effective_runs": 1.0
+   },
+   "seconds": 10.1
+  }
+ },
+ "selection_on_cutoff_18": {
+  "mean_pr_auc": {
+   "tau_0.0": 0.624781305532506,
+   "tau_0.03": 0.6675267676145638,
+   "tau_0.1": 0.7016425637662123,
+   "tau_0.3": 0.6699355752212318,
+   "tau_1.0": 0.6512553317016455
+  },
+  "chosen": "tau_0.1"
+ },
+ "diagnostic_mean_over_30_66": {
+  "tau_0.0": {
+   "affected_now": 0.9595054136997687,
+   "burning_now": 0.39680787135263834,
+   "new_affected_3": 0.24984231542158009,
+   "new_affected_6": 0.41026403140304396
+  },
+  "tau_0.03": {
+   "affected_now": 0.962334345698998,
+   "burning_now": 0.4437399189142534,
+   "new_affected_3": 0.2544073111597851,
+   "new_affected_6": 0.43465437194582623
+  },
+  "tau_0.1": {
+   "affected_now": 0.9554932027009202,
+   "burning_now": 0.40283669933090105,
+   "new_affected_3": 0.22775372724196408,
+   "new_affected_6": 0.3897003208470638
+  },
+  "tau_0.3": {
+   "affected_now": 0.9449983915987821,
+   "burning_now": 0.3823707727196284,
+   "new_affected_3": 0.21939179098106418,
+   "new_affected_6": 0.3689134174616464
+  },
+  "tau_1.0": {
+   "affected_now": 0.8872514953121196,
+   "burning_now": 0.3537525656778133,
+   "new_affected_3": 0.20202223776086325,
+   "new_affected_6": 0.3468180887647052
+  }
+ }
+}

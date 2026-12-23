@@ -1,0 +1,62 @@
+# FIRELINE 360: optional container deployment (single host, single API worker, SQLite on a named volume).
+# Run from this directory:  docker compose --env-file fireline.env up -d --build
+# The API is not published; only the web container (nginx) is. Secrets come from fireline.env, never from images.
+name: fireline360
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "5" }
+
+services:
+  backend:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    image: fireline360-backend:${FIRELINE_VERSION:-1.1.0-rc.2}
+    env_file: [fireline.env]
+    environment:
+      DATABASE_URL: sqlite:////app/data/fireline_360.db
+      LOG_FORMAT: json
+    volumes:
+      - fireline-data:/app/data
+      - ../../backend/ml_models:/app/ml_models:ro
+      - ../../backend/competition_outputs:/app/competition_outputs:ro
+      - ../../backend/competition_models:/app/competition_models:ro
+      - ../../backend/data/competition:/app/data/competition:ro
+    expose: ["8000"]
+    networks: [fireline]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1536M }
+    logging: *logging
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/web.Dockerfile
+    image: fireline360-web:${FIRELINE_VERSION:-1.1.0-rc.2}
+    depends_on:
+      backend: { condition: service_healthy }
+    ports: ["${FIRELINE_HTTP_PORT:-8080}:8080"]
+    networks: [fireline]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp", "/var/cache/nginx"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 128M }
+    logging: *logging
+
+networks:
+  fireline: {}
+
+volumes:
+  fireline-data: {}

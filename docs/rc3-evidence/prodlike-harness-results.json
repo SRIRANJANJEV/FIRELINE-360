@@ -1,0 +1,193 @@
+[
+ {
+  "step": "first start on empty disposable DB: migrations applied, readiness 200",
+  "ok": true,
+  "seconds_to_ready": 2.2
+ },
+ {
+  "step": "create first super admin via CLI (non-interactive)",
+  "ok": true
+ },
+ {
+  "step": "admin login",
+  "ok": true
+ },
+ {
+  "step": "seed records through the API (incident, resource, note)",
+  "ok": true
+ },
+ {
+  "step": "system status (authenticated) reports ready + backups section",
+  "ok": true,
+  "backups_ok": false
+ },
+ {
+  "step": "production frontend build",
+  "ok": true,
+  "tail": [
+   "\u001b[32m\u00e2\u0153\u201c built in 312ms\u001b[39m"
+  ]
+ },
+ {
+  "step": "serve production build with same-origin /api proxy (vite preview, stands in for nginx)",
+  "ok": true
+ },
+ {
+  "step": "login through the production build origin",
+  "ok": true
+ },
+ {
+  "step": "session refresh via httpOnly cookie through the same origin",
+  "ok": true
+ },
+ {
+  "step": "smoke test: production build origin",
+  "ok": true,
+  "failed_checks": 0,
+  "summary": "passed 18, failed 0"
+ },
+ {
+  "step": "smoke test: API directly",
+  "ok": true,
+  "failed_checks": 0,
+  "summary": "passed 16, failed 0"
+ },
+ {
+  "step": "graceful shutdown under concurrent load",
+  "ok": true,
+  "method": "CTRL_BREAK (graceful)",
+  "exit_code": 3,
+  "seconds": 0.4,
+  "completed_200": 24,
+  "http_errors": 0,
+  "refused_after_stop": 6
+ },
+ {
+  "step": "restart: readiness 200",
+  "ok": true,
+  "seconds_to_ready": 1.7
+ },
+ {
+  "step": "restart: existing session refreshes (sessions persisted)",
+  "ok": true
+ },
+ {
+  "step": "restart: data persisted (incident, note, resource)",
+  "ok": true
+ },
+ {
+  "step": "online backup while serving",
+  "ok": true,
+  "file": "fireline_360.20261223T095138Z.drtest.db",
+  "sha256": "91b7560d528e"
+ },
+ {
+  "step": "verify backup (checksum, integrity, FK, audit chain)",
+  "ok": true
+ },
+ {
+  "step": "cli backup-status reports a recent verified backup",
+  "ok": true,
+  "age_hours": 0.0
+ },
+ {
+  "step": "tampered backup is rejected",
+  "ok": true,
+  "exit_code": 2
+ },
+ {
+  "step": "restore refuses while the API is running",
+  "ok": true,
+  "exit_code": 2
+ },
+ {
+  "step": "restore with API stopped (safety backup + re-migrate)",
+  "ok": true,
+  "detail": "ok"
+ },
+ {
+  "step": "pre-restore safety backup exists",
+  "ok": true,
+  "files": [
+   "fireline_360.20261223T095141Z.pre-restore.db"
+  ]
+ },
+ {
+  "step": "application restart after restore: readiness 200",
+  "ok": true,
+  "seconds_to_ready": 1.7
+ },
+ {
+  "step": "data after restore = state at backup time",
+  "ok": true,
+  "titles": [
+   "[DR] Baseline incident"
+  ]
+ },
+ {
+  "step": "integrity after restore (integrity, FK, schema, audit chain)",
+  "ok": true
+ },
+ {
+  "step": "migrate historical copy (pre-platform backup) to the current schema",
+  "ok": true,
+  "schema": {
+   "schema": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "latest": 6
+  },
+  "source": "fireline_360.20261222T154739Z.pre-platform.db"
+ },
+ {
+  "step": "migration preserved all existing rows",
+  "ok": true,
+  "fire_events": [
+   9904,
+   9904
+  ],
+  "lost": {},
+  "new_tables": [
+   "alert_receipts",
+   "alerts",
+   "audit_log",
+   "auth_sessions",
+   "auth_tokens",
+   "incident_events",
+   "incident_evidence",
+   "incidents",
+   "model_registry",
+   "notification_preferences",
+   "organisations",
+   "prediction_records"
+  ]
+ },
+ {
+  "step": "integrity of migrated copy",
+  "ok": true
+ },
+ {
+  "step": "application starts on the migrated copy: readiness 200",
+  "ok": true,
+  "seconds_to_ready": 1.7
+ },
+ {
+  "step": "logs are JSON lines only, with request IDs",
+  "ok": true,
+  "json_lines": 122,
+  "non_json_lines": 0,
+  "lines_with_request_id": 75
+ },
+ {
+  "step": "no secrets in logs",
+  "ok": true,
+  "admin password": 0,
+  "FIRMS key": 0,
+  "bearer token": 0
+ }
+]

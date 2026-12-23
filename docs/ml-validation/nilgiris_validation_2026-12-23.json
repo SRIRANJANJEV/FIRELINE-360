@@ -1,0 +1,272 @@
+{
+ "generated_utc": "2026-12-23T10:22:10.494778+00:00",
+ "checks": {
+  "artifact": {
+   "sha256": "794f063280f3b5c1c23f0cf841e2d8386e627da425b37650e9f1b0497fa85ba9",
+   "model_version": "2.0.0",
+   "model_name": "hgb_lr0.05_leaves31_msl50",
+   "feature_schema_matches_pipeline": true,
+   "validated_flag": true,
+   "decision_threshold": 0.17508364664321363
+  },
+  "reproducibility": {
+   "recorded": {
+    "n": 15967,
+    "positives": 744,
+    "pr_auc": 0.27621688876896144,
+    "roc_auc": 0.8837009328696886,
+    "brier": 0.038138362098668485,
+    "precision": 0.274395329441201,
+    "recall": 0.4422043010752688,
+    "f1": 0.3386515697375193
+   },
+   "recomputed": {
+    "n": 15967,
+    "positives": 744,
+    "pr_auc": 0.27621688876896144,
+    "roc_auc": 0.8837009328696886,
+    "brier": 0.03813836209866849,
+    "precision": 0.274395329441201,
+    "recall": 0.4422043010752688,
+    "f1": 0.3386515697375193
+   },
+   "max_abs_difference": 6.938893903907228e-18,
+   "reproduced": true
+  },
+  "train_inference_feature_consistency": {
+   "values_compared": 1280352,
+   "max_abs_difference": 0.0,
+   "consistent": true,
+   "method": "features rebuilt from cached raw Open-Meteo archive with app.ml.features.compute_features (the live inference code path)"
+  },
+  "temporal_leakage": {
+   "dev_max_date": "2023-12-31",
+   "test_min_date": "2024-01-01",
+   "overlap_days": 0,
+   "feature_rule": "every weather feature for target day D is computed from D-1 and earlier (shift(1) before every window); verified by check 3",
+   "threshold_and_calibration_fitted_on": "max F1 on pooled calibrated out-of-fold predictions 2017-2023",
+   "note": "Hyper-parameters, calibration and threshold were chosen on 2017-2023 folds only; the test years were not used for any choice."
+  },
+  "calibration_test": {
+   "reliability_bins": [
+    {
+     "bin": "0.0-0.1",
+     "n": 13402,
+     "mean_predicted": 0.01659721065852586,
+     "observed_rate": 0.017385464855991642
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 1677,
+     "mean_predicted": 0.14180533712784532,
+     "observed_rate": 0.14072748956469885
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 661,
+     "mean_predicted": 0.24301640874851063,
+     "observed_rate": 0.25113464447806355
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 227,
+     "mean_predicted": 0.33814753626330674,
+     "observed_rate": 0.4801762114537445
+    }
+   ],
+   "expected_calibration_error": 0.0031301056055174355,
+   "per_year": [
+    {
+     "year": "2024",
+     "n": 5820,
+     "observed_rate": 0.05240549828178694,
+     "mean_predicted": 0.04458592603573967,
+     "pr_auc": 0.37885347224752897,
+     "note": null
+    },
+    {
+     "year": "2025",
+     "n": 5802,
+     "observed_rate": 0.038262668045501554,
+     "mean_predicted": 0.038594762262426426,
+     "pr_auc": 0.2401590381344147,
+     "note": null
+    },
+    {
+     "year": "2026",
+     "n": 4345,
+     "observed_rate": 0.04994246260069045,
+     "mean_predicted": 0.04930260169134484,
+     "pr_auc": 0.19159382114447662,
+     "note": "partial year (archive ends 2026-09-30)"
+    }
+   ]
+  },
+  "uncertainty": {
+   "method": "day-block bootstrap, 500 resamples, seed 20261223",
+   "test_pr_auc_95ci": [
+    0.23411279446963565,
+    0.3201841560887124
+   ],
+   "climatology_test_pr_auc": 0.20322125898342555,
+   "margin_over_climatology_95ci": [
+    0.04920005636966117,
+    0.0967670735088843
+   ],
+   "share_of_resamples_beating_climatology": 1.0
+  },
+  "geographic_generalisation": {
+   "method": "for each of the 16 cells: refit the served recipe on development years WITHOUT that cell (in memory, never saved), predict that cell in the test years; Platt parameters reused from the served model",
+   "pooled_pr_auc_cells_unseen": 0.17202610516198438,
+   "pooled_roc_auc_cells_unseen": 0.8544091195481653,
+   "pooled_pr_auc_served_model_same_rows": 0.27621688876896144,
+   "pooled_base_rate": 0.04659610446546001,
+   "per_cell": [
+    {
+     "cell": "r0c0",
+     "test_n": 1001,
+     "test_positives": 14,
+     "pr_auc_cell_unseen": 0.15064610541836673,
+     "pr_auc_served_model_cell_seen": 0.09962423252500467
+    },
+    {
+     "cell": "r0c1",
+     "test_n": 1004,
+     "test_positives": 31,
+     "pr_auc_cell_unseen": 0.11883451519282913,
+     "pr_auc_served_model_cell_seen": 0.1871204743002776
+    },
+    {
+     "cell": "r0c2",
+     "test_n": 1001,
+     "test_positives": 101,
+     "pr_auc_cell_unseen": 0.4072358404171375,
+     "pr_auc_served_model_cell_seen": 0.4204799797681758
+    },
+    {
+     "cell": "r0c3",
+     "test_n": 990,
+     "test_positives": 40,
+     "pr_auc_cell_unseen": 0.173721039827258,
+     "pr_auc_served_model_cell_seen": 0.18889606799111086
+    },
+    {
+     "cell": "r1c0",
+     "test_n": 1004,
+     "test_positives": 37,
+     "pr_auc_cell_unseen": 0.16491322538764042,
+     "pr_auc_served_model_cell_seen": 0.15598481944089188
+    },
+    {
+     "cell": "r1c1",
+     "test_n": 1003,
+     "test_positives": 35,
+     "pr_auc_cell_unseen": 0.14164177287889923,
+     "pr_auc_served_model_cell_seen": 0.19940045480741034
+    },
+    {
+     "cell": "r1c2",
+     "test_n": 1000,
+     "test_positives": 91,
+     "pr_auc_cell_unseen": 0.5366976137648813,
+     "pr_auc_served_model_cell_seen": 0.4602567003767947
+    },
+    {
+     "cell": "r1c3",
+     "test_n": 1003,
+     "test_positives": 59,
+     "pr_auc_cell_unseen": 0.4057906094745386,
+     "pr_auc_served_model_cell_seen": 0.4957466796527713
+    },
+    {
+     "cell": "r2c0",
+     "test_n": 1002,
+     "test_positives": 14,
+     "pr_auc_cell_unseen": 0.11709266872014727,
+     "pr_auc_served_model_cell_seen": 0.12009865536919123
+    },
+    {
+     "cell": "r2c1",
+     "test_n": 1003,
+     "test_positives": 53,
+     "pr_auc_cell_unseen": 0.27667921785572164,
+     "pr_auc_served_model_cell_seen": 0.3469607052844929
+    },
+    {
+     "cell": "r2c2",
+     "test_n": 994,
+     "test_positives": 55,
+     "pr_auc_cell_unseen": 0.18095193122973116,
+     "pr_auc_served_model_cell_seen": 0.19470035691357163
+    },
+    {
+     "cell": "r2c3",
+     "test_n": 996,
+     "test_positives": 38,
+     "pr_auc_cell_unseen": 0.10872843503858055,
+     "pr_auc_served_model_cell_seen": 0.12039359674534877
+    },
+    {
+     "cell": "r3c0",
+     "test_n": 1000,
+     "test_positives": 9,
+     "pr_auc_cell_unseen": 0.0999752564924963,
+     "pr_auc_served_model_cell_seen": 0.11500495940293853
+    },
+    {
+     "cell": "r3c1",
+     "test_n": 996,
+     "test_positives": 33,
+     "pr_auc_cell_unseen": 0.10553256459056176,
+     "pr_auc_served_model_cell_seen": 0.11608004140014581
+    },
+    {
+     "cell": "r3c2",
+     "test_n": 989,
+     "test_positives": 64,
+     "pr_auc_cell_unseen": 0.20837310721538924,
+     "pr_auc_served_model_cell_seen": 0.1857315722414215
+    },
+    {
+     "cell": "r3c3",
+     "test_n": 981,
+     "test_positives": 70,
+     "pr_auc_cell_unseen": 0.20199819525628945,
+     "pr_auc_served_model_cell_seen": 0.24662691850840343
+    }
+   ],
+   "interpretation": "The served model has seen every cell (cell_lat/cell_lon are features). The leave-one-cell-out figure estimates skill at a location the model never trained on, within this 1-degree region only. It says nothing about other regions."
+  },
+  "covariate_shift_dev_vs_test": {
+   "standardised_mean_difference": {
+    "t_max_lag1": 0.17582075202157982,
+    "rh_min_lag1": -0.1663630808454466,
+    "wind_max_lag1": 0.3314762969741171,
+    "precip_lag1": -0.0633019100823849,
+    "et0_lag1": 0.2540319737839915,
+    "t_max_mean_7d": 0.18177498034893688,
+    "rh_min_mean_7d": -0.18081251795440317,
+    "rh_mean_mean_7d": -0.14003125133293284,
+    "precip_sum_7d": -0.0893808396983644,
+    "precip_sum_30d": -0.11859555858411211,
+    "et0_sum_7d": 0.28969223982689724,
+    "days_since_rain": 0.027801407331212395
+   },
+   "max_abs": 0.3314762969741171,
+   "note": "Reanalysis vs reanalysis only. The live service uses Open-Meteo FORECAST inputs; that shift cannot be measured without an archive of past forecasts."
+  }
+ },
+ "runtime_seconds": 9.6,
+ "summary": {
+  "reproduced": true,
+  "features_consistent": true,
+  "no_split_overlap": true,
+  "test_pr_auc": 0.27621688876896144,
+  "test_pr_auc_95ci": [
+   0.23411279446963565,
+   0.3201841560887124
+  ],
+  "ece": 0.0031301056055174355,
+  "loco_pr_auc": 0.17202610516198438
+ }
+}
